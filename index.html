@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Точка услуг — Все услуги в одном месте · Худжанд</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#2563eb;--primary-dark:#1e40af;--primary-light:#dbeafe;
+  --secondary:#10b981;--danger:#ef4444;--warning:#f59e0b;--info:#0ea5e9;
+  --dark:#1f2937;--gray:#6b7280;--gray-light:#9ca3af;--light:#f9fafb;
+  --border:#e5e7eb;--white:#ffffff;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+  --radius:.75rem;--radius-sm:.5rem;--radius-lg:1rem;
+}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:var(--light);color:var(--dark);line-height:1.5;font-size:15px;overflow-x:hidden}
+button{font-family:inherit}
+a{color:var(--primary);text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.header{background:var(--white);box-shadow:var(--shadow);position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border)}
+.header-content{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:12px}
+.logo{font-size:1.25rem;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:8px;
+  cursor:pointer;flex-shrink:0}
+.logo-dot{width:10px;height:10px;background:var(--primary);border-radius:50%;
+  box-shadow:0 0 0 4px var(--primary-light)}
+.nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav-link{padding:8px 12px;color:var(--dark);border-radius:var(--radius-sm);cursor:pointer;
+  transition:all .2s;font-size:14px;font-weight:500;white-space:nowrap;user-select:none}
+.nav-link:hover{background:var(--light)}
+.nav-link.active{background:var(--primary);color:var(--white)}
+.nav-link.danger{color:var(--danger)}
+.bell{position:relative;cursor:pointer;padding:8px;border-radius:var(--radius-sm);
+  display:flex;align-items:center}
+.bell:hover{background:var(--light)}
+.bell-badge{position:absolute;top:2px;right:2px;background:var(--danger);color:#fff;
+  font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+  color:#fff;padding:48px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);border-radius:50%}
+.hero h1{font-size:2rem;margin-bottom:12px;font-weight:800;line-height:1.2;position:relative}
+.hero p{font-size:1.05rem;opacity:.95;margin-bottom:24px;max-width:640px;margin-left:auto;
+  margin-right:auto;position:relative}
+.hero .btn{position:relative}
+
+/* Sections */
+.section{padding:32px 0}
+.section-title{font-size:1.5rem;font-weight:700;margin-bottom:20px}
+.section-sub{color:var(--gray);margin-bottom:24px}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat-card{background:var(--white);padding:20px 12px;border-radius:var(--radius);
+  box-shadow:var(--shadow);cursor:pointer;transition:all .2s;text-align:center;
+  border:2px solid transparent}
+.cat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--primary-light)}
+.cat-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.cat-icon{font-size:2rem;margin-bottom:8px}
+.cat-name{font-size:.9rem;font-weight:600;color:var(--dark)}
+
+/* Cards */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;margin-bottom:16px}
+.card-title{font-size:1.1rem;font-weight:700;margin-bottom:12px;display:flex;
+  justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Forms */
+.form-group{margin-bottom:16px}
+.form-label{display:block;margin-bottom:6px;font-weight:600;color:var(--dark);font-size:14px}
+.form-label .req{color:var(--danger)}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 12px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);font-size:15px;
+  transition:all .2s;background:var(--white);font-family:inherit}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;
+  border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-textarea{resize:vertical;min-height:90px}
+.form-hint{font-size:12px;color:var(--gray);margin-top:4px}
+.form-error{font-size:12px;color:var(--danger);margin-top:4px;display:none}
+.form-group.invalid .form-error{display:block}
+.form-group.invalid .form-input,
+.form-group.invalid .form-select,
+.form-group.invalid .form-textarea{border-color:var(--danger)}
+
+/* Buttons */
+.btn{padding:10px 18px;border:none;border-radius:var(--radius-sm);font-size:14px;
+  font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;text-decoration:none;user-select:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-secondary{background:var(--light);color:var(--dark);border:1px solid var(--border)}
+.btn-secondary:hover:not(:disabled){background:var(--border)}
+.btn-success{background:var(--secondary);color:#fff}
+.btn-success:hover:not(:disabled){background:#059669}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover:not(:disabled){background:#dc2626}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-ghost{background:transparent;color:var(--primary)}
+.btn-ghost:hover{background:var(--primary-light)}
+.btn-block{width:100%}
+.btn-sm{padding:6px 10px;font-size:13px}
+.btn-lg{padding:14px 24px;font-size:16px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--white);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);
+  border-left:4px solid var(--primary)}
+.stat-value{font-size:1.75rem;font-weight:800;color:var(--dark);line-height:1}
+.stat-label{color:var(--gray);margin-top:6px;font-size:13px;font-weight:500}
+.stat-card.green{border-left-color:var(--secondary)}
+.stat-card.orange{border-left-color:var(--warning)}
+.stat-card.red{border-left-color:var(--danger)}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .2s;font-weight:500;font-size:14px;white-space:nowrap;color:var(--gray);
+  display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--dark)}
+.tab.active{border-bottom-color:var(--primary);color:var(--primary);font-weight:600}
+.tab-badge{background:var(--danger);color:#fff;font-size:10px;padding:2px 6px;
+  border-radius:10px;font-weight:700}
+
+/* Orders list */
+.orders-list{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.order-item{padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;
+  transition:background .15s}
+.order-item:last-child{border-bottom:none}
+.order-item:hover{background:var(--light)}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:6px;flex-wrap:wrap}
+.order-id{font-weight:700;color:var(--primary);font-size:14px}
+.order-meta{color:var(--gray);font-size:13px;line-height:1.5}
+.order-meta strong{color:var(--dark)}
+
+/* Status badges */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;
+  font-size:12px;font-weight:600;white-space:nowrap}
+.badge-new{background:#dbeafe;color:#1e40af}
+.badge-search{background:#fef3c7;color:#92400e}
+.badge-offers{background:#e0e7ff;color:#3730a3}
+.badge-chosen{background:#ddd6fe;color:#5b21b6}
+.badge-confirmed{background:#cffafe;color:#155e75}
+.badge-progress{background:#fed7aa;color:#9a3412}
+.badge-done{background:#d1fae5;color:#065f46}
+.badge-cancel{background:#fee2e2;color:#991b1b}
+.badge-pending{background:#fef3c7;color:#92400e}
+.badge-approved{background:#d1fae5;color:#065f46}
+.badge-rejected{background:#fee2e2;color:#991b1b}
+.badge-blocked{background:#e5e7eb;color:#374151}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:1000;
+  align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal.active{display:flex}
+.modal-content{background:var(--white);border-radius:var(--radius-lg);max-width:640px;
+  width:100%;margin:20px auto;box-shadow:var(--shadow-lg);animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;
+  border-bottom:1px solid var(--border)}
+.modal-head h3{font-size:1.1rem;font-weight:700}
+.modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--gray);
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--light);color:var(--dark)}
+.modal-body{padding:20px;max-height:70vh;overflow-y:auto}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;
+  justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* Notifications toast */
+.toast{position:fixed;top:80px;right:16px;left:16px;max-width:380px;margin-left:auto;
+  background:var(--white);padding:12px 16px;border-radius:var(--radius);box-shadow:var(--shadow-lg);
+  z-index:2000;animation:toastIn .3s ease;border-left:4px solid var(--info);
+  display:flex;align-items:flex-start;gap:10px}
+@keyframes toastIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.success{border-left-color:var(--secondary)}
+.toast.error{border-left-color:var(--danger)}
+.toast.info{border-left-color:var(--info)}
+.toast-icon{font-size:20px;flex-shrink:0}
+.toast-body{flex:1;font-size:14px}
+.toast-title{font-weight:700;margin-bottom:2px}
+
+/* Empty state */
+.empty{text-align:center;padding:40px 20px;color:var(--gray)}
+.empty-icon{font-size:3rem;margin-bottom:12px;opacity:.5}
+.empty-title{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:4px}
+
+/* File upload */
+.file-drop{border:2px dashed var(--border);border-radius:var(--radius);padding:20px;
+  text-align:center;cursor:pointer;transition:all .2s;background:var(--light)}
+.file-drop:hover{border-color:var(--primary);background:var(--primary-light)}
+.file-drop input{display:none}
+.file-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.file-thumb{position:relative;width:72px;height:72px;border-radius:var(--radius-sm);
+  overflow:hidden;border:1px solid var(--border)}
+.file-thumb img{width:100%;height:100%;object-fit:cover}
+.file-thumb-remove{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;
+  border:none;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:12px;
+  display:flex;align-items:center;justify-content:center}
+
+/* History */
+.history{border-left:2px solid var(--border);padding-left:16px;margin-top:12px}
+.history-item{position:relative;padding-bottom:12px;font-size:13px}
+.history-item::before{content:'';position:absolute;left:-22px;top:4px;width:10px;height:10px;
+  border-radius:50%;background:var(--primary);border:2px solid var(--white);box-shadow:0 0 0 2px var(--primary-light)}
+.history-time{color:var(--gray);font-size:11px;margin-top:2px}
+
+/* Notification list */
+.notif-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;
+  transition:background .15s;display:flex;gap:12px;align-items:flex-start}
+.notif-item:hover{background:var(--light)}
+.notif-item.unread{background:#eff6ff}
+.notif-item.unread:hover{background:#dbeafe}
+.notif-icon{width:36px;height:36px;border-radius:50%;background:var(--primary-light);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:16px}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-weight:600;font-size:14px;margin-bottom:2px}
+.notif-text{font-size:13px;color:var(--gray);line-height:1.4}
+.notif-time{font-size:11px;color:var(--gray-light);margin-top:4px}
+
+/* Reviews */
+.review{padding:12px;background:var(--light);border-radius:var(--radius-sm);margin-bottom:8px}
+.review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.review-author{font-weight:600;font-size:14px}
+.review-stars{color:var(--warning);font-size:14px}
+.review-text{font-size:13px;color:var(--dark);line-height:1.5}
+.stars-input{display:flex;gap:4px;font-size:24px;cursor:pointer}
+.stars-input span{color:var(--border);transition:color .15s}
+.stars-input span.active,.stars-input span:hover,.stars-input span:hover~span.active{color:var(--warning)}
+.stars-input{direction:rtl;justify-content:flex-end}
+.stars-input span{direction:ltr}
+
+/* Info row */
+.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:14px;gap:8px;flex-wrap:wrap}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--gray);font-weight:500}
+.info-value{font-weight:600;text-align:right;word-break:break-word}
+
+/* Responsive */
+@media(max-width:640px){
+  .hero{padding:32px 0 40px}
+  .hero h1{font-size:1.5rem}
+  .hero p{font-size:.95rem}
+  .section{padding:20px 0}
+  .section-title{font-size:1.25rem}
+  .nav-link{padding:6px 10px;font-size:13px}
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  .cat-card{padding:14px 8px}
+  .cat-icon{font-size:1.5rem}
+  .cat-name{font-size:.8rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat-card{padding:12px}
+  .stat-value{font-size:1.4rem}
+  .modal-body{padding:16px}
+  .btn{padding:9px 14px;font-size:13px}
+}
+
+/* Utility */
+.hidden{display:none!important}
+.text-center{text-align:center}
+.text-muted{color:var(--gray)}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
+.flex{display:flex}.gap-2{gap:8px}.gap-3{gap:12px}.items-center{align-items:center}
+.justify-between{justify-content:space-between}.flex-wrap{flex-wrap:wrap}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.loading{display:inline-block;width:16px;height:16px;border:2px solid var(--border);
+  border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skeleton{background:linear-gradient(90deg,var(--light) 25%,var(--border) 50%,var(--light) 75%);
+  background-size:200% 100%;animation:skeleton 1.5s infinite;border-radius:var(--radius-sm)}
+@keyframes skeleton{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Admin table-like list */
+.master-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;margin-bottom:12px}
+.master-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  margin-bottom:10px;flex-wrap:wrap}
+.master-name{font-weight:700;font-size:1rem}
+.master-spec{color:var(--primary);font-size:13px;font-weight:600}
+.master-info{font-size:13px;color:var(--gray);line-height:1.6}
+.master-info strong{color:var(--dark)}
+.master-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Photo gallery in modal */
+.photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+  gap:8px;margin-top:10px}
+.photo-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-sm);
+  cursor:pointer;border:1px solid var(--border);transition:transform .2s}
+.photo-gallery img:hover{transform:scale(1.05)}
+
+/* Photo lightbox */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:3000;
+  align-items:center;justify-content:center;padding:20px;cursor:pointer}
+.lightbox.active{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:var(--radius-sm)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightbox-img" alt=""></div>
+
+<script>
+/* ========================================================================
+   ТОЧКА УСЛУГ — Полноценная версия
+   Архитектура: готово к подключению Supabase (auth + postgres + storage).
+   Текущее хранилище: IndexedDB (надёжнее localStorage, поддерживает
+   большие объёмы, работает офлайн). Все сервисы абстрагированы через
+   DataService — для перехода на Supabase достаточно заменить реализации.
+   ======================================================================== */
+
+/* ---------- УТИЛИТЫ БЕЗОПАСНОСТИ ---------- */
+const Security = {
+  // Защита от XSS: экранирование HTML-символов
+  escape(str){
+    if(str==null) return '';
+    return String(str).replace(/[&<>"'`=\/]/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',
+      '`':'&#96;','=':'&#61;','/':'&#47;'
+    }[c]));
+  },
+  // Хэширование пароля через SHA-256 (Web Crypto API)
+  async hashPassword(password){
+    const enc = new TextEncoder().encode(password + '|tochka_salt_v1');
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  },
+  // Валидация телефона Таджикистана
+  validatePhone(phone){
+    if(!phone) return false;
+    const clean = phone.replace(/\D/g,'');
+    return /^(992|0)\d{9}$/.test(clean) || clean.length >= 9;
+  },
+  // Валидация файла (тип + размер)
+  validateFile(file){
+    const allowed = ['image/jpeg','image/png','image/webp','image/heic'];
+    const maxSize = 5 * 1024 * 1024; // 5 МБ
+    if(!allowed.includes(file.type)) return {ok:false, error:'Допустимы только JPG, PNG, WEBP'};
+    if(file.size > maxSize) return {ok:false, error:'Файл больше 5 МБ'};
+    return {ok:true};
+  },
+  // Санитизация ввода (удаление управляющих символов)
+  sanitize(str){
+    if(str==null) return '';
+    return String(str).replace(/[\u0000-\u001F\u007F]/g,'').trim();
+  }
+};
+
+/* ---------- БАЗА ДАННЫХ (IndexedDB) ---------- */
+const DB = {
+  name: 'tochka_uslug_db',
+  version: 1,
+  db: null,
+  async init(){
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(this.name, this.version);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if(!db.objectStoreNames.contains('users')){
+          const s = db.createObjectStore('users',{keyPath:'id'});
+          s.createIndex('role','role',{unique:false});
+          s.createIndex('phone','phone',{unique:false});
+        }
+        if(!db.objectStoreNames.contains('orders')){
+          const s = db.createObjectStore('orders',{keyPath:'id'});
+          s.createIndex('status','status',{unique:false});
+          s.createIndex('createdAt','createdAt',{unique:false});
+          s.createIndex('category','category',{unique:false});
+        }
+        if(!db.objectStoreNames.contains('masters')){
+          const s = db.createObjectStore('masters',{keyPath:'id'});
+          s.createIndex('status','status',{unique:false});
+          s.createIndex('userId','userId',{unique:true});
+        }
+        if(!db.objectStoreNames.contains('notifications')){
+          const s = db.createObjectStore('notifications',{keyPath:'id'});
+          s.createIndex('userId','userId',{unique:false});
+          s.createIndex('read','read',{unique:false});
+        }
+        if(!db.objectStoreNames.contains('reviews')){
+          const s = db.createObjectStore('reviews',{keyPath:'id'});
+          s.createIndex('orderId','orderId',{unique:false});
+          s.createIndex('masterId','masterId',{unique:false});
+        }
+        if(!db.objectStoreNames.contains('meta')){
+          db.createObjectStore('meta',{keyPath:'key'});
+        }
+      };
+      req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  },
+  async tx(store, mode, fn){
+    return new Promise((resolve, reject) => {
+      const t = this.db.transaction(store, mode);
+      const s = t.objectStore(store);
+      const result = fn(s);
+      t.oncomplete = () => resolve(result?.result ?? result);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error);
+    });
+  },
+  async add(store, data){ return this.tx(store,'readwrite', s => s.add(data)); },
+  async put(store, data){ return this.tx(store,'readwrite', s => s.put(data)); },
+  async get(store, id){ return this.tx(store,'readonly', s => s.get(id)); },
+  async del(store, id){ return this.tx(store,'readwrite', s => s.delete(id)); },
+  async all(store){
+    return new Promise((resolve, reject) => {
+      const t = this.db.transaction(store,'readonly');
+      const req = t.objectStore(store).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  },
+  async byIndex(store, indexName, value){
+    return new Promise((resolve, reject) => {
+      const t = this.db.transaction(store,'readonly');
+      const idx = t.objectStore(store).index(indexName);
+      const req = idx.getAll(value);
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  },
+  async byIndexUnique(store, indexName, value){
+    return new Promise((resolve, reject) => {
+      const t = this.db.transaction(store,'readonly');
+      const idx = t.objectStore(store).index(indexName);
+      const req = idx.get(value);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+};
+
+/* ---------- КОНСТАНТЫ ---------- */
+const CATEGORIES = [
+  {id:'plumbing', name:'Сантехника', icon:'🔧'},
+  {id:'electric', name:'Электрика', icon:'⚡'},
+  {id:'renovation', name:'Ремонт квартир и домов', icon:'🏠'},
+  {id:'cleaning', name:'Клининг и уборка', icon:'🧹'},
+  {id:'appliances', name:'Ремонт бытовой техники', icon:'🔌'},
+  {id:'ac', name:'Кондиционеры', icon:'❄️'},
+  {id:'furniture', name:'Мебельные услуги', icon:'🪑'},
+  {id:'cargo', name:'Грузоперевозки и переезды', icon:'🚚'},
+  {id:'handyman', name:'Мелкий домашний ремонт', icon:'🔨'},
+  {id:'doors', name:'Двери и окна', icon:'🚪'},
+  {id:'construction', name:'Строительные работы', icon:'🏗️'},
+  {id:'disinfection', name:'Дезинфекция и дезинсекция', icon:'🦠'}
+];
+
+const ORDER_STATUSES = {
+  new:{label:'Новая', badge:'badge-new', icon:'🆕'},
+  searching:{label:'Поиск мастера', badge:'badge-search', icon:'🔍'},
+  offers:{label:'Получены предложения', badge:'badge-offers', icon:'📨'},
+  chosen:{label:'Мастер выбран', badge:'badge-chosen', icon:'✓'},
+  confirmed:{label:'Заказ подтверждён', badge:'badge-confirmed', icon:'📅'},
+  progress:{label:'В работе', badge:'badge-progress', icon:'🛠️'},
+  done:{label:'Выполнен', badge:'badge-done', icon:'✅'},
+  cancelled:{label:'Отменён', badge:'badge-cancel', icon:'✖'}
+};
+
+const MASTER_STATUSES = {
+  pending:{label:'Ожидает проверки', badge:'badge-pending'},
+  approved:{label:'Одобрен', badge:'badge-approved'},
+  rejected:{label:'Отклонён', badge:'badge-rejected'},
+  blocked:{label:'Заблокирован', badge:'badge-blocked'}
+};
+
+const DISTRICTS = [
+  'Центр','Сомониён','Шотман','Панжшанбе','Гулистон','Кайраккум','Химчалласи',
+  'Истиклол','Навруз','Бустон','Дехконбозор','Широқча','Бешкапа','Бахористон'
+];
+
+/* ---------- СЕРВИС: АВТОРИЗАЦИЯ ---------- */
+const Auth = {
+  sessionKey: 'tochka_session_v1',
+  current: null,
+
+  async init(){
+    const raw = sessionStorage.getItem(this.sessionKey);
+    if(raw){
+      try {
+        const s = JSON.parse(raw);
+        // Проверяем что пользователь ещё существует
+        const user = await DB.get('users', s.id);
+        if(user){ this.current = {id:user.id, role:user.role, name:user.name}; }
+        else { sessionStorage.removeItem(this.sessionKey); }
+      } catch(e){ sessionStorage.removeItem(this.sessionKey); }
+    }
+    // Создаём админа по умолчанию при первом запуске
+    await this.ensureAdmin();
+  },
+
+  async ensureAdmin(){
+    const users = await DB.all('users');
+    const hasAdmin = users.some(u => u.role === 'admin');
+    if(!hasAdmin){
+      const hash = await Security.hashPassword('admin123');
+      await DB.add('users', {
+        id: 'admin_default',
+        role: 'admin',
+        name: 'Администратор',
+        phone: '+992000000000',
+        passwordHash: hash,
+        createdAt: Date.now()
+      });
+    }
+  },
+
+  async registerClient(name, phone){
+    name = Security.sanitize(name);
+    phone = Security.sanitize(phone);
+    if(!name || name.length < 2) throw new Error('Введите имя (минимум 2 символа)');
+    if(!Security.validatePhone(phone)) throw new Error('Некорректный номер телефона');
+    const id = 'cl_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    const user = {id, role:'client', name, phone, createdAt:Date.now()};
+    await DB.add('users', user);
+    this.current = {id, role:'client', name};
+    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    return user;
+  },
+
+  async loginMaster(phone, password){
+    phone = Security.sanitize(phone);
+    const users = await DB.all('users');
+    const user = users.find(u => u.role === 'master' && u.phone === phone);
+    if(!user) throw new Error('Мастер не найден');
+    const hash = await Security.hashPassword(password);
+    if(user.passwordHash !== hash) throw new Error('Неверный пароль');
+    this.current = {id:user.id, role:'master', name:user.name};
+    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    return user;
+  },
+
+  async registerMaster(data){
+    const {name, phone, password, categories, districts, experience, description, priceFrom} = data;
+    const safeName = Security.sanitize(name);
+    const safePhone = Security.sanitize(phone);
+    if(!safeName || safeName.length < 2) throw new Error('Введите имя');
+    if(!Security.validatePhone(safePhone)) throw new Error('Некорректный телефон');
+    if(!password || password.length < 6) throw new Error('Пароль минимум 6 символов');
+    if(!categories || !categories.length) throw new Error('Выберите хотя бы одну категорию');
+    if(!districts || !districts.length) throw new Error('Укажите районы работы');
+
+    const existing = (await DB.all('users')).find(u => u.phone === safePhone);
+    if(existing) throw new Error('Этот телефон уже зарегистрирован');
+
+    const hash = await Security.hashPassword(password);
+    const userId = 'ms_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    const masterId = 'm_' + Date.now();
+
+    await DB.add('users', {
+      id: userId, role:'master', name:safeName, phone:safePhone,
+      passwordHash: hash, createdAt: Date.now()
+    });
+    await DB.add('masters', {
+      id: masterId, userId, name:safeName, phone:safePhone,
+      categories: categories || [],
+      districts: districts || [],
+      experience: Security.sanitize(experience) || '',
+      description: Security.sanitize(description) || '',
+      priceFrom: Number(priceFrom) || 0,
+      photos: [],
+      status: 'pending',
+      rating: 0,
+      reviewsCount: 0,
+      completedOrders: 0,
+      createdAt: Date.now()
+    });
+
+    // Уведомление админам
+    const admins = (await DB.all('users')).filter(u => u.role === 'admin');
+    for(const a of admins){
+      await Notifications.create({
+        userId: a.id,
+        type: 'new_master',
+        title: 'Новый мастер',
+        message: `Мастер ${safeName} ожидает проверки`,
+        link: {type:'master', id: masterId}
+      });
+    }
+
+    this.current = {id:userId, role:'master', name:safeName};
+    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    return {userId, masterId};
+  },
+
+  async loginAdmin(username, password){
+    username = Security.sanitize(username);
+    const users = await DB.all('users');
+    const user = users.find(u => u.role === 'admin' && (u.name === username || u.id === 'admin_default'));
+    if(!user) throw new Error('Администратор не найден');
+    const hash = await Security.hashPassword(password);
+    if(user.passwordHash !== hash) throw new Error('Неверный пароль');
+    this.current = {id:user.id, role:'admin', name:user.name};
+    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    return user;
+  },
+
+  logout(){
+    this.current = null;
+    sessionStorage.removeItem(this.sessionKey);
+  },
+
+  isAuth(){ return !!this.current; },
+  isRole(r){ return this.current && this.current.role === r; },
+  isAdmin(){ return this.isRole('admin'); },
+  isMaster(){ return this.isRole('master'); },
+  isClient(){ return this.isRole('client'); }
+};
+
+/* ---------- СЕРВИС: ЗАЯВКИ ---------- */
+const Orders = {
+  async create(data){
+    if(!Auth.isAuth()) throw new Error('Требуется авторизация');
+    const counter = await this._nextNumber();
+    const id = 'ORD-' + String(counter).padStart(5,'0');
+    const order = {
+      id,
+      number: counter,
+      clientSessionId: this._clientSessionKey(),
+      clientId: Auth.current.id,
+      clientName: Security.sanitize(data.name),
+      clientPhone: Security.sanitize(data.phone),
+      category: data.category,
+      district: Security.sanitize(data.district),
+      address: Security.sanitize(data.address),
+      description: Security.sanitize(data.description),
+      preferredTime: data.preferredTime || '',
+      comment: Security.sanitize(data.comment) || '',
+      photos: data.photos || [],
+      status: 'new',
+      assignedMasterId: null,
+      offers: [],
+      adminNotes: [],
+      finalPrice: 0,
+      materialsPrice: 0,
+      commission: 0,
+      history: [{
+        action: 'Заявка создана',
+        status: 'new',
+        by: 'client',
+        at: Date.now()
+      }],
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+
+    if(!order.clientName || order.clientName.length < 2) throw new Error('Введите имя');
+    if(!Security.validatePhone(order.clientPhone)) throw new Error('Некорректный телефон');
+    if(!order.category) throw new Error('Выберите категорию');
+    if(!order.district) throw new Error('Укажите район');
+    if(!order.description || order.description.length < 10) throw new Error('Опишите проблему подробнее (минимум 10 символов)');
+
+    await DB.add('orders', order);
+
+    // Уведомление админам
+    const admins = (await DB.all('users')).filter(u => u.role === 'admin');
+    for(const a of admins){
+      await Notifications.create({
+        userId: a.id, type:'new_order',
+        title: 'Новая заявка ' + order.id,
+        message: `${CATEGORIES.find(c=>c.id===order.category)?.name || order.category} · ${order.district}`,
+        link:{type:'order', id: order.id}
+      });
+    }
+
+    // Автоматически уведомляем подходящих мастеров
+    await this._notifyMatchingMasters(order);
+
+    return order;
+  },
+
+  _clientSessionKey(){
+    let k = sessionStorage.getItem('tochka_client_key');
+    if(!k){ k = 'ck_' + Math.random().toString(36).slice(2,12); sessionStorage.setItem('tochka_client_key', k); }
+    return k;
+  },
+
+  async _nextNumber(){
+    let meta = await DB.get('meta','order_counter');
+    const n = (meta?.value || 1000) + 1;
+    await DB.put('meta', {key:'order_counter', value:n});
+    return n;
+  },
+
+  async _notifyMatchingMasters(order){
+    const masters = await DB.all('masters');
+    const suitable = masters.filter(m =>
+      m.status === 'approved' &&
+      m.categories.includes(order.category) &&
+      m.districts.includes(order.district)
+    );
+    for(const m of suitable){
+      const user = await DB.get('users', m.userId);
+      if(!user) continue;
+      await Notifications.create({
+        userId: user.id, type:'new_order',
+        title: 'Новая заявка ' + order.id,
+        message: `${CATEGORIES.find(c=>c.id===order.category)?.name} · ${order.district}`,
+        link:{type:'order', id: order.id}
+      });
+    }
+  },
+
+  async getAll(){ return DB.all('orders'); },
+
+  async getById(id){
+    const o = await DB.get('orders', id);
+    if(!o) return null;
+    // Проверка прав доступа
+    await this._assertAccess(o);
+    return o;
+  },
+
+  // Возвращает заявки, доступные текущему пользователю
+  async getForCurrent(){
+    if(Auth.isAdmin()) return DB.all('orders');
+    if(Auth.isMaster()){
+      const master = await Masters.getForCurrentUser();
+      if(!master) return [];
+      const all = await DB.all('orders');
+      // Мастер видит:
+      // 1. Заявки по своим категориям и районам (статусы new/searching/offers)
+      // 2. Заявки, где он отправил предложение
+      // 3. Заявки, где он назначен
+      return all.filter(o => {
+        if(o.assignedMasterId === master.id) return true;
+        if(o.offers.some(offer => offer.masterId === master.id)) return true;
+        if(['new','searching','offers'].includes(o.status) &&
+           master.categories.includes(o.category) &&
+           master.districts.includes(o.district)) return true;
+        return false;
+      });
+    }
+    if(Auth.isClient()){
+      const key = this._clientSessionKey();
+      const all = await DB.all('orders');
+      return all.filter(o => o.clientSessionId === key || o.clientId === Auth.current.id);
+    }
+    return [];
+  },
+
+  // Проверка прав: кто может видеть полные данные
+  async _assertAccess(order){
+    if(Auth.isAdmin()) return;
+    if(Auth.isClient()){
+      const key = this._clientSessionKey();
+      if(order.clientSessionId === key || order.clientId === Auth.current.id) return;
+      throw new Error('Нет доступа');
+    }
+    if(Auth.isMaster()){
+      const master = await Masters.getForCurrentUser();
+      if(!master) throw new Error('Мастер не найден');
+      // Мастер видит заявку если: он назначен, или отправил предложение, или она подходит ему
+      const mine = order.assignedMasterId === master.id ||
+                   order.offers.some(o => o.masterId === master.id) ||
+                   (['new','searching','offers'].includes(order.status) &&
+                    master.categories.includes(order.category) &&
+                    master.districts.includes(order.district));
+      if(!mine) throw new Error('Нет доступа');
+      return;
+    }
+    throw new Error('Нет доступа');
+  },
+
+  // Маскирование контактных данных для мастеров (до назначения)
+  maskForMaster(order, master){
+    if(Auth.isAdmin()) return order;
+    const isAssigned = order.assignedMasterId === master.id;
+    const isOffered = order.offers.some(o => o.masterId === master.id);
+    if(isAssigned){
+      return {...order, contactsRevealed: true};
+    }
+    return {
+      ...order,
+      clientName: 'Клиент',
+      clientPhone: '••• •• ••••',
+      address: order.district + ' (точный адрес после назначения)',
+      contactsRevealed: false
+    };
+  },
+
+  async addOffer(orderId, data){
+    if(!Auth.isMaster()) throw new Error('Только мастер');
+    const master = await Masters.getForCurrentUser();
+    if(!master || master.status !== 'approved') throw new Error('Мастер не одобрен');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    if(order.status === 'done' || order.status === 'cancelled') throw new Error('Заявка закрыта');
+    if(order.offers.some(o => o.masterId === master.id)) throw new Error('Вы уже отправили предложение');
+    // Мастер должен подходить по категории/району
+    if(!master.categories.includes(order.category)) throw new Error('Вы не работаете в этой категории');
+    if(!master.districts.includes(order.district)) throw new Error('Вы не работаете в этом районе');
+
+    const price = Number(data.price);
+    if(!price || price < 0) throw new Error('Укажите корректную цену');
+
+    const offer = {
+      id: 'off_' + Date.now(),
+      masterId: master.id,
+      masterName: master.name,
+      price,
+      arrivalTime: Security.sanitize(data.arrivalTime),
+      comment: Security.sanitize(data.comment) || '',
+      status: 'pending',
+      createdAt: Date.now()
+    };
+    order.offers.push(offer);
+    if(order.status === 'new' || order.status === 'searching'){
+      order.status = 'offers';
+    }
+    order.history.push({
+      action: `Мастер ${master.name} отправил предложение`,
+      status: order.status,
+      by: 'master',
+      byId: master.id,
+      at: Date.now()
+    });
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+
+    // Уведомление админам
+    const admins = (await DB.all('users')).filter(u => u.role === 'admin');
+    for(const a of admins){
+      await Notifications.create({
+        userId: a.id, type:'new_offer',
+        title: 'Предложение по ' + order.id,
+        message: `${master.name} предложил ${price} сомони`,
+        link:{type:'order', id: order.id}
+      });
+    }
+    return offer;
+  },
+
+  async declineOrder(orderId, reason){
+    if(!Auth.isMaster()) throw new Error('Только мастер');
+    const master = await Masters.getForCurrentUser();
+    if(!master) throw new Error('Мастер не найден');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    // Мастер может отказаться только если он назначен
+    if(order.assignedMasterId !== master.id) throw new Error('Вы не назначены на этот заказ');
+    order.assignedMasterId = null;
+    order.status = 'searching';
+    order.history.push({
+      action: `Мастер отказался: ${Security.sanitize(reason) || 'без причины'}`,
+      status: 'searching', by:'master', byId: master.id, at: Date.now()
+    });
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+    const admins = (await DB.all('users')).filter(u => u.role === 'admin');
+    for(const a of admins){
+      await Notifications.create({
+        userId: a.id, type:'order_declined',
+        title: 'Мастер отказался от ' + order.id,
+        message: master.name + ' отказался выполнять заказ',
+        link:{type:'order', id: order.id}
+      });
+    }
+  },
+
+  // Админские действия
+  async adminAssign(orderId, masterId){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const order = await DB.get('orders', orderId);
+    const master = await DB.get('masters', masterId);
+    if(!order || !master) throw new Error('Не найдено');
+    order.assignedMasterId = masterId;
+    order.status = 'chosen';
+    order.history.push({
+      action: `Админ назначил мастера ${master.name}`,
+      status:'chosen', by:'admin', at: Date.now()
+    });
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+    await Notifications.create({
+      userId: master.userId, type:'assigned',
+      title:'Вам назначен заказ ' + order.id,
+      message:`Клиент: ${order.clientName}, район: ${order.district}`,
+      link:{type:'order', id: order.id}
+    });
+  },
+
+  async adminUpdateStatus(orderId, status){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    if(!ORDER_STATUSES[status]) throw new Error('Неизвестный статус');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    order.status = status;
+    order.history.push({
+      action: `Статус изменён на "${ORDER_STATUSES[status].label}"`,
+      status, by:'admin', at: Date.now()
+    });
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+
+    // Уведомления
+    if(order.clientId){
+      await Notifications.create({
+        userId: order.clientId, type:'status_changed',
+        title:'Статус заявки ' + order.id,
+        message: ORDER_STATUSES[status].label,
+        link:{type:'order', id: order.id}
+      });
+    }
+    if(order.assignedMasterId){
+      const m = await DB.get('masters', order.assignedMasterId);
+      if(m){
+        await Notifications.create({
+          userId: m.userId, type:'status_changed',
+          title:'Статус заказа ' + order.id,
+          message: ORDER_STATUSES[status].label,
+          link:{type:'order', id: order.id}
+        });
+      }
+    }
+  },
+
+  async adminConfirmMaster(orderId){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const order = await DB.get('orders', orderId);
+    if(!order || !order.assignedMasterId) throw new Error('Мастер не выбран');
+    order.status = 'confirmed';
+    order.history.push({action:'Заказ подтверждён мастеру', status:'confirmed', by:'admin', at:Date.now()});
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+  },
+
+  async adminSetFinalPrice(orderId, finalPrice, materialsPrice){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    finalPrice = Number(finalPrice) || 0;
+    materialsPrice = Number(materialsPrice) || 0;
+    if(finalPrice < 0 || materialsPrice < 0) throw new Error('Некорректные суммы');
+    order.finalPrice = finalPrice;
+    order.materialsPrice = materialsPrice;
+    // Комиссия: 10% от стоимости работы, минимум 10 сомони
+    order.commission = Math.max(10, Math.round(finalPrice * 0.10));
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+  },
+
+  async adminComplete(orderId){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    if(!order.finalPrice) throw new Error('Сначала укажите стоимость работы');
+    order.status = 'done';
+    order.completedAt = Date.now();
+    order.history.push({action:'Заказ завершён', status:'done', by:'admin', at:Date.now()});
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+    // Увеличиваем счётчик выполненных у мастера
+    if(order.assignedMasterId){
+      const m = await DB.get('masters', order.assignedMasterId);
+      if(m){
+        m.completedOrders = (m.completedOrders || 0) + 1;
+        await DB.put('masters', m);
+      }
+    }
+  },
+
+  async adminAddNote(orderId, note){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    order.adminNotes.push({
+      text: Security.sanitize(note),
+      by: Auth.current.name,
+      at: Date.now()
+    });
+    order.updatedAt = Date.now();
+    await DB.put('orders', order);
+  },
+
+  // Получить заявку для клиента (без админских заметок и комиссий)
+  async getForClient(orderId){
+    const o = await this.getById(orderId);
+    if(!o) return null;
+    if(!Auth.isClient()) throw new Error('Нет доступа');
+    const key = this._clientSessionKey();
+    if(o.clientSessionId !== key && o.clientId !== Auth.current.id) throw new Error('Нет доступа');
+    // Клиент не видит внутренние заметки и комиссии
+    return {
+      id: o.id, number: o.number, category: o.category,
+      district: o.district, address: o.address,
+      description: o.description, preferredTime: o.preferredTime,
+      photos: o.photos, status: o.status,
+      assignedMasterId: o.assignedMasterId,
+      createdAt: o.createdAt, updatedAt: o.updatedAt,
+      completedAt: o.completedAt,
+      history: o.history.filter(h => h.by !== 'admin' || !h.action.includes('внутренний')),
+      masterName: null // подставим ниже
+    };
+  }
+};
+
+/* ---------- СЕРВИС: МАСТЕРА ---------- */
+const Masters = {
+  async getAll(){ return DB.all('masters'); },
+  async getById(id){ return DB.get('masters', id); },
+  async getByUserId(userId){ return DB.byIndexUnique('masters','userId', userId); },
+
+  async getForCurrentUser(){
+    if(!Auth.isMaster()) return null;
+    return this.getByUserId(Auth.current.id);
+  },
+
+  async updateProfile(data){
+    if(!Auth.isMaster()) throw new Error('Только мастер');
+    const master = await this.getForCurrentUser();
+    if(!master) throw new Error('Мастер не найден');
+    if(master.status === 'blocked') throw new Error('Аккаунт заблокирован');
+    if(data.categories) master.categories = data.categories;
+    if(data.districts) master.districts = data.districts;
+    if(data.experience !== undefined) master.experience = Security.sanitize(data.experience);
+    if(data.description !== undefined) master.description = Security.sanitize(data.description);
+    if(data.priceFrom !== undefined) master.priceFrom = Number(data.priceFrom) || 0;
+    if(data.photos) master.photos = data.photos;
+    master.updatedAt = Date.now();
+    await DB.put('masters', master);
+    return master;
+  },
+
+  async adminUpdateStatus(masterId, status){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    if(!MASTER_STATUSES[status]) throw new Error('Неизвестный статус');
+    const m = await DB.get('masters', masterId);
+    if(!m) throw new Error('Мастер не найден');
+    m.status = status;
+    m.updatedAt = Date.now();
+    await DB.put('masters', m);
+    const messages = {
+      approved: 'Ваш аккаунт одобрен! Теперь вы можете получать заказы.',
+      rejected: 'К сожалению, ваша регистрация отклонена.',
+      blocked: 'Ваш аккаунт заблокирован.'
+    };
+    if(messages[status]){
+      await Notifications.create({
+        userId: m.userId, type:'master_status',
+        title: 'Статус аккаунта',
+        message: messages[status]
+      });
+    }
+    return m;
+  },
+
+  async adminDelete(masterId){
+    if(!Auth.isAdmin()) throw new Error('Только админ');
+    const m = await DB.get('masters', masterId);
+    if(!m) throw new Error('Мастер не найден');
+    await DB.del('masters', masterId);
+    await DB.del('users', m.userId);
+  }
+};
+
+/* ---------- СЕРВИС: УВЕДОМЛЕНИЯ ---------- */
+const Notifications = {
+  async create(data){
+    const n = {
+      id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      userId: data.userId,
+      type: data.type,
+      title: Security.sanitize(data.title),
+      message: Security.sanitize(data.message),
+      link: data.link || null,
+      read: false,
+      createdAt: Date.now()
+    };
+    await DB.add('notifications', n);
+    return n;
+  },
+  async getForUser(userId){
+    const all = await DB.byIndex('notifications','userId', userId);
+    return all.sort((a,b) => b.createdAt - a.createdAt);
+  },
+  async markRead(id){
+    const n = await DB.get('notifications', id);
+    if(!n) return;
+    if(Auth.isAdmin() || n.userId === Auth.current.id){
+      n.read = true;
+      await DB.put('notifications', n);
+    }
+  },
+  async markAllRead(userId){
+    const all = await this.getForUser(userId);
+    for(const n of all){ n.read = true; await DB.put('notifications', n); }
+  },
+  async countUnread(userId){
+    const all = await DB.byIndex('notifications','userId', userId);
+    return all.filter(n => !n.read).length;
+  }
+};
+
+/* ---------- СЕРВИС: ОТЗЫВЫ ---------- */
+const Reviews = {
+  async create(orderId, rating, text){
+    if(!Auth.isClient()) throw new Error('Только клиент');
+    const order = await DB.get('orders', orderId);
+    if(!order) throw new Error('Заявка не найдена');
+    const key = Orders._clientSessionKey();
+    if(order.clientSessionId !== key && order.clientId !== Auth.current.id) throw new Error('Нет доступа');
+    if(order.status !== 'done') throw new Error('Отзыв можно оставить только после выполнения');
+    if(!order.assignedMasterId) throw new Error('Мастер не назначен');
+    const existing = (await DB.byIndex('reviews','orderId', orderId))[0];
+    if(existing) throw new Error('Вы уже оставили отзыв');
+    const review = {
+      id: 'r_' + Date.now(),
+      orderId, masterId: order.assignedMasterId,
+      clientId: Auth.current.id,
+      clientName: order.clientName,
+      rating: Math.max(1, Math.min(5, Number(rating) || 5)),
+      text: Security.sanitize(text) || '',
+      createdAt: Date.now()
+    };
+    await DB.add('reviews', review);
+    // Обновляем рейтинг мастера
+    const master = await DB.get('masters', order.assignedMasterId);
+    if(master){
+      const all = await DB.byIndex('reviews','masterId', master.id);
+      master.reviewsCount = all.length;
+      master.rating = all.reduce((s,r) => s + r.rating, 0) / all.length;
+      await DB.put('masters', master);
+    }
+    return review;
+  },
+  async forMaster(masterId){
+    const all = await DB.byIndex('reviews','masterId', masterId);
+    return all.sort((a,b) => b.createdAt - a.createdAt);
+  }
+};
+
+/* ---------- UI: УТИЛИТЫ ---------- */
+const UI = {
+  toast(msg, type='info', title=''){
+    const icons = {success:'✓', error:'✕', info:'ℹ'};
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<div class="toast-icon">${icons[type]||'ℹ'}</div>
+      <div class="toast-body">
+        ${title ? `<div class="toast-title"></div>` : ''}
+        <div class="toast-text"></div>
+      </div>`;
+    if(title) el.querySelector('.toast-title').textContent = title;
+    el.querySelector('.toast-text').textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(400px)'; el.style.transition='all .3s'; }, 2800);
+    setTimeout(() => el.remove(), 3200);
+  },
+
+  formatDate(ts){
+    if(!ts) return '—';
+    const d = new Date(ts);
+    const now = new Date();
+    const diff = now - d;
+    if(diff < 60000) return 'только что';
+    if(diff < 3600000) return Math.floor(diff/60000) + ' мин назад';
+    if(diff < 86400000) return Math.floor(diff/3600000) + ' ч назад';
+    return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'short'}) + ', ' +
+           d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  },
+
+  formatDateTime(ts){
+    if(!ts) return '—';
+    const d = new Date(ts);
+    return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  },
+
+  formatMoney(n){
+    return (Number(n)||0).toLocaleString('ru-RU') + ' сом.';
+  },
+
+  statusBadge(status){
+    const s = ORDER_STATUSES[status] || {label:status, badge:'badge-new'};
+    return `<span class="badge ${s.badge}">${Security.escape(s.label)}</span>`;
+  },
+
+  masterStatusBadge(status){
+    const s = MASTER_STATUSES[status] || {label:status, badge:'badge-pending'};
+    return `<span class="badge ${s.badge}">${Security.escape(s.label)}</span>`;
+  },
+
+  categoryName(id){
+    const c = CATEGORIES.find(c => c.id === id);
+    return c ? c.name : id;
+  },
+  categoryIcon(id){
+    const c = CATEGORIES.find(c => c.id === id);
+    return c ? c.icon : '📋';
+  },
+
+  openModal(html){
+    const m = document.createElement('div');
+    m.className = 'modal active';
+    m.innerHTML = `<div class="modal-content">${html}</div>`;
+    m.addEventListener('click', e => { if(e.target === m) m.remove(); });
+    document.body.appendChild(m);
+    return m;
+  },
+
+  closeModal(){
+    document.querySelectorAll('.modal').forEach(m => m.remove());
+  },
+
+  lightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+};
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('active'); }
+
+/* ---------- UI: ЗАГОРЗКА ФОТО ---------- */
+function renderFileUpload(onChange){
+  const files = [];
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `
+    <label class="file-drop">
+      <div style="font-size:2rem;opacity:.5">📷</div>
+      <div style="font-weight:600;margin-top:4px">Нажмите, чтобы добавить фото</div>
+      <div style="font-size:12px;color:var(--gray);margin-top:4px">JPG, PNG, WEBP · до 5 МБ</div>
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple>
+    </label>
+    <div class="file-preview"></div>
+  `;
+  const input = wrap.querySelector('input');
+  const preview = wrap.querySelector('.file-preview');
+
+  input.addEventListener('change', async (e) => {
+    for(const file of e.target.files){
+      const v = Security.validateFile(file);
+      if(!v.ok){ UI.toast(v.error, 'error'); continue; }
+      try {
+        const dataUrl = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+        files.push(dataUrl);
+        renderPreview();
+        onChange(files.slice());
+      } catch(err){
+        UI.toast('Ошибка загрузки файла', 'error');
+      }
+    }
+    input.value = '';
+  });
+
+  function renderPreview(){
+    preview.innerHTML = '';
+    files.forEach((f, i) => {
+      const t = document.createElement('div');
+      t.className = 'file-thumb';
+      t.innerHTML = `<img src="${f}" alt=""><button class="file-thumb-remove" type="button">×</button>`;
+      t.querySelector('button').onclick = () => {
+        files.splice(i,1);
+        renderPreview();
+        onChange(files.slice());
+      };
+      preview.appendChild(t);
+    });
+  }
+
+  wrap.getFiles = () => files.slice();
+  wrap.setFiles = (arr) => { files.length = 0; files.push(...arr); renderPreview(); };
+  return wrap;
+}
+
+/* ---------- РОУТЕР ---------- */
+const Router = {
+  view: 'home',
+  sub: null,
+  go(view, sub=null){
+    this.view = view;
+    this.sub = sub;
+    render();
+    window.scrollTo(0,0);
+  }
+};
+
+/* ---------- ГЛАВНЫЙ РЕНДЕР ---------- */
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  app.appendChild(renderHeader());
+
+  if(Router.view === 'home') app.appendChild(renderHome());
+  else if(Router.view === 'order') app.appendChild(renderOrderForm());
+  else if(Router.view === 'my-orders') app.appendChild(renderMyOrders());
+  else if(Router.view === 'master-login') app.appendChild(renderMasterLogin());
+  else if(Router.view === 'master-register') app.appendChild(renderMasterRegister());
+  else if(Router.view === 'master-dashboard') app.appendChild(renderMasterDashboard());
+  else if(Router.view === 'admin-login') app.appendChild(renderAdminLogin());
+  else if(Router.view === 'admin-dashboard') app.appendChild(renderAdminDashboard());
+  else app.appendChild(renderHome());
+}
+
+/* ---------- ШАПКА ---------- */
+function renderHeader(){
+  const h = document.createElement('header');
+  h.className = 'header';
+  const unread = Auth.isAuth() ? null : 0;
+
+  h.innerHTML = `
+    <div class="container">
+      <div class="header-content">
+        <div class="logo" onclick="Router.go('home')">
+          <span class="logo-dot"></span>
+          <span>Точка услуг</span>
+        </div>
+        <nav class="nav" id="main-nav"></nav>
+      </div>
+    </div>
+  `;
+  const nav = h.querySelector('#main-nav');
+
+  if(Auth.isAdmin()){
+    nav.innerHTML = `
+      <span class="nav-link active" onclick="Router.go('admin-dashboard')">Админ-панель</span>
+      <span class="nav-link" onclick="Router.go('home')">На сайт</span>
+      <span class="nav-link danger" onclick="doLogout()">Выйти</span>
+    `;
+  } else if(Auth.isMaster()){
+    nav.innerHTML = `
+      <span class="nav-link active" onclick="Router.go('master-dashboard')">Кабинет</span>
+      <span class="nav-link" onclick="Router.go('home')">На сайт</span>
+      <span class="nav-link danger" onclick="doLogout()">Выйти</span>
+    `;
+  } else {
+    nav.innerHTML = `
+      <span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span>
+      <span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span>
+      <span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span>
+      <span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span>
+      <span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span>
+    `;
+  }
+  return h;
+}
+
+function doLogout(){
+  Auth.logout();
+  UI.toast('Вы вышли из системы','info');
+  Router.go('home');
+}
+
+/* ---------- ГЛАВНАЯ СТРАНИЦА ---------- */
+function renderHome(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `
+    <div class="hero">
+      <div class="container">
+        <h1>Нужен мастер? Мы поможем его найти!</h1>
+        <p>Сантехника, электрика, уборка, ремонт и другие бытовые услуги в Худжанде. Оставьте заявку — мы подберём подходящего специалиста.</p>
+        <button class="btn btn-primary btn-lg" style="background:#fff;color:var(--primary)" onclick="Router.go('order')">Оставить заявку</button>
+      </div>
+    </div>
+    <div class="container" style="padding-top:32px">
+      <h2 class="section-title">Наши услуги</h2>
+      <p class="section-sub">Выберите категорию, чтобы сразу перейти к заявке</p>
+      <div class="cat-grid" id="cat-grid"></div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Как это работает</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value" style="font-size:1.2rem">1. 📝</div><div class="stat-label">Вы оставляете заявку с описанием проблемы</div></div>
+        <div class="stat-card green"><div class="stat-value" style="font-size:1.2rem">2. 🔍</div><div class="stat-label">Мы подбираем подходящего мастера</div></div>
+        <div class="stat-card orange"><div class="stat-value" style="font-size:1.2rem">3. ✓</div><div class="stat-label">Мастер приезжает и выполняет работу</div></div>
+        <div class="stat-card red"><div class="stat-value" style="font-size:1.2rem">4. ⭐</div><div class="stat-label">Вы оплачиваете и оставляете отзыв</div></div>
+      </div>
+    </div>
+  `;
+  const grid = s.querySelector('#cat-grid');
+  CATEGORIES.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'cat-card';
+    el.innerHTML = `<div class="cat-icon">${c.icon}</div><div class="cat-name"></div>`;
+    el.querySelector('.cat-name').textContent = c.name;
+    el.onclick = () => {
+      sessionStorage.setItem('tochka_pref_category', c.id);
+      Router.go('order');
+    };
+    grid.appendChild(el);
+  });
+  return s;
+}
+
+/* ---------- ФОРМА ЗАЯВКИ ---------- */
+function renderOrderForm(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  const prefCat = sessionStorage.getItem('tochka_pref_category') || '';
+  sessionStorage.removeItem('tochka_pref_category');
+
+  s.innerHTML = `
+    <div class="container" style="max-width:640px">
+      <h2 class="section-title">Оставить заявку</h2>
+      <p class="section-sub">Заполните форму — мы подберём мастера и свяжемся с вами</p>
+      <div class="card">
+        <form id="order-form" novalidate>
+          <div class="form-group" data-field="category">
+            <label class="form-label">Категория услуги <span class="req">*</span></label>
+            <select class="form-select" name="category" required>
+              <option value="">Выберите категорию</option>
+              ${CATEGORIES.map(c => `<option value="${c.id}" ${c.id===prefCat?'selected':''}>${c.icon} ${Security.escape(c.name)}</option>`).join('')}
+            </select>
+            <div class="form-error">Выберите категорию</div>
+          </div>
+
+          <div class="form-group" data-field="name">
+            <label class="form-label">Ваше имя <span class="req">*</span></label>
+            <input type="text" class="form-input" name="name" maxlength="60" required>
+            <div class="form-error">Введите имя (минимум 2 символа)</div>
+          </div>
+
+          <div class="form-group" data-field="phone">
+            <label class="form-label">Номер телефона <span class="req">*</span></label>
+            <input type="tel" class="form-input" name="phone" placeholder="+992 XX XXX XX XX" required>
+            <div class="form-error">Введите корректный номер телефона</div>
+          </div>
+
+          <div class="form-group" data-field="district">
+            <label class="form-label">Район <span class="req">*</span></label>
+            <select class="form-select" name="district" required>
+              <option value="">Выберите район</option>
+              ${DISTRICTS.map(d => `<option value="${Security.escape(d)}">${Security.escape(d)}</option>`).join('')}
+            </select>
+            <div class="form-error">Укажите район</div>
+          </div>
+
+          <div class="form-group" data-field="address">
+            <label class="form-label">Адрес (улица, дом, квартира)</label>
+            <input type="text" class="form-input" name="address" maxlength="120">
+          </div>
+
+          <div class="form-group" data-field="description">
+            <label class="form-label">Описание проблемы <span class="req">*</span></label>
+            <textarea class="form-textarea" name="description" maxlength="1000" placeholder="Опишите подробно, что нужно сделать" required></textarea>
+            <div class="form-hint">Минимум 10 символов</div>
+            <div class="form-error">Опишите проблему подробнее</div>
+          </div>
+
+          <div class="form-group" data-field="preferredTime">
+            <label class="form-label">Удобное время</label>
+            <input type="datetime-local" class="form-input" name="preferredTime">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Фотографии проблемы</label>
+            <div id="photo-upload"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Дополнительный комментарий</label>
+            <textarea class="form-textarea" name="comment" maxlength="500" placeholder="Любая дополнительная информация"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Отправить заявку</button>
+          <div class="form-hint text-center mt-3">Отправляя заявку, вы соглашаетесь с обработкой персональных данных</div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const photoUpload = renderFileUpload(() => {});
+  s.querySelector('#photo-upload').appendChild(photoUpload);
+
+  s.querySelector('#order-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('#submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading"></span> Отправка...';
+
+    // Валидация
+    const data = {
+      category: form.category.value,
+      name: form.name.value,
+      phone: form.phone.value,
+      district: form.district.value,
+      address: form.address.value,
+      description: form.description.value,
+      preferredTime: form.preferredTime.value,
+      comment: form.comment.value,
+      photos: photoUpload.getFiles()
+    };
+
+    // Проверка обязательных полей
+    let valid = true;
+    const check = (field, cond) => {
+      const g = form.querySelector(`[data-field="${field}"]`);
+      if(!cond){ g.classList.add('invalid'); valid = false; }
+      else g.classList.remove('invalid');
+    };
+    check('category', !!data.category);
+    check('name', data.name && data.name.trim().length >= 2);
+    check('phone', Security.validatePhone(data.phone));
+    check('district', !!data.district);
+    check('description', data.description && data.description.trim().length >= 10);
+
+    if(!valid){
+      btn.disabled = false;
+      btn.textContent = 'Отправить заявку';
+      UI.toast('Заполните все обязательные поля','error');
+      return;
+    }
+
+    try {
+      // Регистрируем клиента (или используем существующего)
+      if(!Auth.isAuth()){
+        await Auth.registerClient(data.name, data.phone);
+      }
+      const order = await Orders.create(data);
+      UI.toast(`Заявка ${order.id} успешно создана!`, 'success', 'Готово');
+      sessionStorage.setItem('tochka_last_order', order.id);
+      Router.go('my-orders');
+    } catch(err){
+      UI.toast(err.message || 'Ошибка создания заявки', 'error');
+      btn.disabled = false;
+      btn.textContent = 'Отправить заявку';
+    }
+  });
+
+  return s;
+}
+
+/* ---------- МОИ ЗАЯВКИ (КЛИЕНТ) ---------- */
+function renderMyOrders(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `
+    <div class="container">
+      <h2 class="section-title">Мои заявки</h2>
+      <div id="orders-list"><div class="empty"><div class="loading"></div></div></div>
+    </div>
+  `;
+  (async () => {
+    try {
+      const list = s.querySelector('#orders-list');
+      if(!Auth.isClient()){
+        list.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">Войдите, чтобы видеть заявки</div>
+            <p class="text-muted">Укажите имя и телефон, чтобы продолжить</p>
+            <button class="btn btn-primary mt-3" onclick="Router.go('order')">Оставить заявку</button>
+          </div>`;
+        return;
+      }
+      const orders = await Orders.getForCurrent();
+      if(!orders.length){
+        list.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">📋</div>
+            <div class="empty-title">У вас пока нет заявок</div>
+            <button class="btn btn-primary mt-3" onclick="Router.go('order')">Оставить заявку</button>
+          </div>`;
+        return;
+      }
+      list.innerHTML = `<div class="orders-list">${orders.sort((a,b)=>b.createdAt-a.createdAt).map(o => `
+        <div class="order-item" data-id="${Security.escape(o.id)}">
+          <div class="order-head">
+            <span class="order-id">${Security.escape(o.id)}</span>
+            ${UI.statusBadge(o.status)}
+          </div>
+          <div class="order-meta">
+            <strong>${UI.categoryIcon(o.category)} ${Security.escape(UI.categoryName(o.category))}</strong> · ${Security.escape(o.district)}<br>
+            ${UI.formatDate(o.createdAt)}
+          </div>
+        </div>
+      `).join('')}</div>`;
+      list.querySelectorAll('.order-item').forEach(el => {
+        el.onclick = () => openOrderModal(el.dataset.id, 'client');
+      });
+    } catch(err){ UI.toast(err.message,'error'); }
+  })();
+  return s;
+}
+
+/* ---------- МОДАЛКА ЗАЯВКИ ---------- */
+async function openOrderModal(orderId, mode){
+  try {
+    const order = await Orders.getById(orderId);
+    if(!order){ UI.toast('Заявка не найдена','error'); return; }
+
+    let master = null;
+    if(Auth.isMaster()){
+      master = await Masters.getForCurrentUser();
+    }
+    if(order.assignedMasterId){
+      const assignedMaster = await Masters.getById(order.assignedMasterId);
+      if(assignedMaster) master = master || assignedMaster;
+    }
+
+    const masked = Auth.isMaster() && master ? Orders.maskForMaster(order, master) : order;
+    const assignedMasterInfo = order.assignedMasterId ? await Masters.getById(order.assignedMasterId) : null;
+
+    let html = `
+      <div class="modal-head">
+        <h3>Заявка ${Security.escape(order.id)}</h3>
+        <button class="modal-close" onclick="UI.closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+          ${UI.statusBadge(order.status)}
+          <span class="text-muted" style="font-size:13px">${UI.formatDate(order.createdAt)}</span>
+        </div>
+
+        <div class="info-row"><span class="info-label">Категория</span><span class="info-value">${UI.categoryIcon(order.category)} ${Security.escape(UI.categoryName(order.category))}</span></div>
+        <div class="info-row"><span class="info-label">Район</span><span class="info-value">${Security.escape(order.district)}</span></div>
+        <div class="info-row"><span class="info-label">Адрес</span><span class="info-value">${Security.escape(masked.address)}</span></div>
+        <div class="info-row"><span class="info-label">Клиент</span><span class="info-value">${Security.escape(masked.clientName)}</span></div>
+        <div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${Security.escape(masked.clientPhone)}</span></div>
+        ${order.preferredTime ? `<div class="info-row"><span class="info-label">Удобное время</span><span class="info-value">${Security.escape(UI.formatDateTime(new Date(order.preferredTime).getTime()))}</span></div>` : ''}
+
+        <div class="divider"></div>
+        <div class="info-label mb-2">Описание</div>
+        <div style="background:var(--light);padding:12px;border-radius:var(--radius-sm);font-size:14px;line-height:1.6;white-space:pre-wrap"></div>
+
+        ${order.comment ? `<div class="info-label mb-2 mt-3">Комментарий</div><div style="background:var(--light);padding:12px;border-radius:var(--radius-sm);font-size:14px"></div>` : ''}
+
+        ${order.photos && order.photos.length ? `
+          <div class="info-label mb-2 mt-3">Фотографии</div>
+          <div class="photo-gallery">${order.photos.map(p => `<img src="${p}" alt="" onclick="event.stopPropagation();UI.lightbox('${p.replace(/'/g,"\\'")}')">`).join('')}</div>
+        ` : ''}
+
+        ${assignedMasterInfo ? `
+          <div class="divider"></div>
+          <div class="info-label mb-2">Назначенный мастер</div>
+          <div style="background:var(--primary-light);padding:12px;border-radius:var(--radius-sm)">
+            <strong>${Security.escape(assignedMasterInfo.name)}</strong><br>
+            <span class="text-muted" style="font-size:13px">${Security.escape(assignedMasterInfo.phone)}</span>
+            ${assignedMasterInfo.rating ? `<div style="color:var(--warning);font-size:13px;margin-top:4px">★ ${assignedMasterInfo.rating.toFixed(1)} · ${assignedMasterInfo.completedOrders||0} заказов</div>` : ''}
+          </div>
+        ` : ''}
+    `;
+
+    // Описание для разных ролей
+    const descEl = html.match(/white-space:pre-wrap"><\/div>/);
+    // Подставим текст через DOM после создания
+
+    // Предложения мастеров (админ и клиент после выбора)
+    if((Auth.isAdmin() || (Auth.isClient() && order.assignedMasterId)) && order.offers.length){
+      html += `<div class="divider"></div><div class="info-label mb-2">Предложения мастеров</div>`;
+      const visibleOffers = Auth.isAdmin() ? order.offers : order.offers.filter(o => o.masterId === order.assignedMasterId);
+      html += visibleOffers.map(o => `
+        <div style="background:var(--light);padding:12px;border-radius:var(--radius-sm);margin-bottom:8px">
+          <div class="flex justify-between items-center">
+            <strong>${Security.escape(o.masterName)}</strong>
+            <span style="color:var(--primary);font-weight:700">${UI.formatMoney(o.price)}</span>
+          </div>
+          <div class="text-muted" style="font-size:13px;margin-top:4px">Приезд: ${Security.escape(o.arrivalTime||'—')}</div>
+          ${o.comment ? `<div style="font-size:13px;margin-top:6px">${Security.escape(o.comment)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Действия мастера
+    if(Auth.isMaster() && master){
+      const alreadyOffered = order.offers.some(o => o.masterId === master.id);
+      const isAssigned = order.assignedMasterId === master.id;
+      const canOffer = !alreadyOffered && !isAssigned && ['new','searching','offers'].includes(order.status) &&
+                       master.categories.includes(order.category) && master.districts.includes(order.district);
+
+      if(canOffer){
+        html += `
+          <div class="divider"></div>
+          <div class="info-label mb-2">Откликнуться на заказ</div>
+          <form id="offer-form">
+            <div class="form-group">
+              <label class="form-label">Ваша цена (сомони) <span class="req">*</span></label>
+              <input type="number" class="form-input" name="price" min="0" step="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Когда сможете приехать <span class="req">*</span></label>
+              <input type="text" class="form-input" name="arrivalTime" placeholder="Например: сегодня через 1 час" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Комментарий</label>
+              <textarea class="form-textarea" name="comment" maxlength="500"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success btn-block">Готов выполнить</button>
+          </form>
+        `;
+      } else if(alreadyOffered){
+        html += `<div class="divider"></div><div style="background:#d1fae5;color:#065f46;padding:12px;border-radius:var(--radius-sm);font-size:14px">✓ Вы уже отправили предложение по этой заявке</div>`;
+      } else if(isAssigned){
+        html += `
+          <div class="divider"></div>
+          <div style="background:var(--primary-light);padding:12px;border-radius:var(--radius-sm);font-size:14px;margin-bottom:12px">
+            ✓ Вы назначены на этот заказ. Контактные данные клиента открыты.
+          </div>
+          <button class="btn btn-danger btn-block" id="decline-btn">Отказаться от заказа</button>
+        `;
+      }
+    }
+
+    // Действия админа
+    if(Auth.isAdmin()){
+      html += `
+        <div class="divider"></div>
+        <div class="info-label mb-2">Управление (админ)</div>
+
+        <div class="form-group">
+          <label class="form-label">Изменить статус</label>
+          <select class="form-select" id="status-select">
+            ${Object.entries(ORDER_STATUSES).map(([k,v]) => `<option value="${k}" ${k===order.status?'selected':''}>${v.label}</option>`).join('')}
+          </select>
+        </div>
+
+        ${order.status !== 'done' && order.status !== 'cancelled' ? `
+          <div class="form-group">
+            <label class="form-label">Назначить мастера</label>
+            <select class="form-select" id="master-select">
+              <option value="">— не назначен —</option>
+              ${(await Masters.getAll()).filter(m => m.status === 'approved').map(m =>
+                `<option value="${m.id}" ${m.id===order.assignedMasterId?'selected':''}>${Security.escape(m.name)} · ${Security.escape(UI.categoryName(m.categories[0]))}</option>`
+              ).join('')}
+            </select>
+          </div>
+        ` : ''}
+
+        ${order.status === 'done' || order.assignedMasterId ? `
+          <div class="form-group">
+            <label class="form-label">Стоимость работы (сомони)</label>
+            <input type="number" class="form-input" id="final-price" value="${order.finalPrice||''}" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Стоимость материалов (сомони)</label>
+            <input type="number" class="form-input" id="materials-price" value="${order.materialsPrice||''}" min="0">
+          </div>
+          <div style="background:var(--light);padding:10px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:12px">
+            Комиссия сервиса: <strong id="commission-preview">${UI.formatMoney(Math.max(10, Math.round((order.finalPrice||0)*0.10)))}</strong>
+          </div>
+        ` : ''}
+
+        <div class="form-group">
+          <label class="form-label">Внутренняя заметка (не видна клиенту и мастеру)</label>
+          <div class="flex gap-2">
+            <input type="text" class="form-input" id="admin-note" placeholder="Текст заметки">
+            <button type="button" class="btn btn-secondary" id="add-note-btn">+</button>
+          </div>
+        </div>
+
+        ${order.adminNotes && order.adminNotes.length ? `
+          <div style="background:var(--light);padding:10px;border-radius:var(--radius-sm);margin-bottom:12px;font-size:13px">
+            ${order.adminNotes.map(n => `<div style="margin-bottom:6px"><strong>${Security.escape(n.by)}:</strong> ${Security.escape(n.text)} <span class="text-muted">· ${UI.formatDate(n.at)}</span></div>`).join('')}
+          </div>
+        ` : ''}
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="save-admin-btn">Сохранить изменения</button>
+          ${order.status !== 'done' && order.finalPrice ? `<button type="button" class="btn btn-success" id="complete-btn">Завершить заказ</button>` : ''}
+        </div>
+      `;
+    }
+
+    // История
+    html += `
+      <div class="divider"></div>
+      <div class="info-label mb-2">История заявки</div>
+      <div class="history">
+        ${order.history.slice().reverse().map(h => `
+          <div class="history-item">
+            <div>${Security.escape(h.action)}</div>
+            <div class="history-time">${UI.formatDate(h.at)}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    // Отзывы (если заказ выполнен)
+    if(order.status === 'done'){
+      const reviews = await Reviews.forMaster(order.assignedMasterId);
+      const myReview = reviews.find(r => r.orderId === order.id);
+      html += `<div class="divider"></div><div class="info-label mb-2">Отзывы о мастере</div>`;
+      if(reviews.length){
+        html += reviews.slice(0,3).map(r => `
+          <div class="review">
+            <div class="review-head">
+              <span class="review-author">${Security.escape(r.clientName)}</span>
+              <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+            </div>
+            ${r.text ? `<div class="review-text">${Security.escape(r.text)}</div>` : ''}
+          </div>
+        `).join('');
+      } else {
+        html += `<div class="text-muted" style="font-size:13px">Пока нет отзывов</div>`;
+      }
+
+      // Клиент может оставить отзыв
+      if(Auth.isClient() && !myReview){
+        html += `
+          <div class="divider"></div>
+          <div class="info-label mb-2">Оставить отзыв</div>
+          <form id="review-form">
+            <div class="form-group">
+              <label class="form-label">Оценка</label>
+              <div class="stars-input" id="stars-input">
+                <span data-v="5">★</span><span data-v="4">★</span><span data-v="3">★</span><span data-v="2">★</span><span data-v="1">★</span>
+              </div>
+              <input type="hidden" name="rating" value="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Комментарий</label>
+              <textarea class="form-textarea" name="text" maxlength="500" placeholder="Как прошла работа?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Отправить отзыв</button>
+          </form>
+        `;
+      } else if(myReview){
+        html += `
+          <div class="review mt-3">
+            <div class="review-head">
+              <span class="review-author">Ваш отзыв</span>
+              <span class="review-stars">${'★'.repeat(myReview.rating)}${'☆'.repeat(5-myReview.rating)}</span>
+            </div>
+            ${myReview.text ? `<div class="review-text">${Security.escape(myReview.text)}</div>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    html += `</div>`;
+
+    const modal = UI.openModal(html);
+
+    // Подставим тексты безопасно
+    const descBlocks = modal.querySelectorAll('[style*="white-space:pre-wrap"]');
+    if(descBlocks[0]) descBlocks[0].textContent = order.description;
+    const commentBlocks = modal.querySelectorAll('[style*="background:var(--light);padding:12px"]');
+    if(commentBlocks[1] && order.comment) commentBlocks[1].textContent = order.comment;
+
+    // Обработчик предложения мастера
+    const offerForm = modal.querySelector('#offer-form');
+    if(offerForm){
+      offerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(offerForm);
+        try {
+          await Orders.addOffer(orderId, {
+            price: fd.get('price'),
+            arrivalTime: fd.get('arrivalTime'),
+            comment: fd.get('comment')
+          });
+          UI.toast('Предложение отправлено','success');
+          UI.closeModal();
+          render();
+        } catch(err){ UI.toast(err.message,'error'); }
+      });
+    }
+
+    // Отказаться от заказа (мастер)
+    const declineBtn = modal.querySelector('#decline-btn');
+    if(declineBtn){
+      declineBtn.onclick = async () => {
+        const reason = prompt('Причина отказа (необязательно):');
+        if(reason === null) return;
+        try {
+          await Orders.declineOrder(orderId, reason);
+          UI.toast('Вы отказались от заказа','info');
+          UI.closeModal();
+          render();
+        } catch(err){ UI.toast(err.message,'error'); }
+      };
+    }
+
+    // Админские действия
+    const saveBtn = modal.querySelector('#save-admin-btn');
+    if(saveBtn){
+      saveBtn.onclick = async () => {
+        try {
+          const newStatus = modal.querySelector('#status-select').value;
+          if(newStatus !== order.status){
+            await Orders.adminUpdateStatus(orderId, newStatus);
+          }
+          const masterSelect = modal.querySelector('#master-select');
+          if(masterSelect){
+            const mId = masterSelect.value;
+            if(mId && mId !== order.assignedMasterId){
+              await Orders.adminAssign(orderId, mId);
+            }
+          }
+          const fp = modal.querySelector('#final-price');
+          const mp = modal.querySelector('#materials-price');
+          if(fp && mp){
+            await Orders.adminSetFinalPrice(orderId, fp.value, mp.value);
+          }
+          UI.toast('Изменения сохранены','success');
+          UI.closeModal();
+          render();
+        } catch(err){ UI.toast(err.message,'error'); }
+      };
+    }
+
+    const completeBtn = modal.querySelector('#complete-btn');
+    if(completeBtn){
+      completeBtn.onclick = async () => {
+        if(!confirm('Завершить заказ? Комиссия будет зафиксирована.')) return;
+        try {
+          const fp = modal.querySelector('#final-price');
+          const mp = modal.querySelector('#materials-price');
+          if(fp && mp) await Orders.adminSetFinalPrice(orderId, fp.value, mp.value);
+          await Orders.adminComplete(orderId);
+          UI.toast('Заказ завершён','success');
+          UI.closeModal();
+          render();
+        } catch(err){ UI.toast(err.message,'error'); }
+      };
+    }
+
+    const noteBtn = modal.querySelector('#add-note-btn');
+    if(noteBtn){
+      noteBtn.onclick = async () => {
+        const input = modal.querySelector('#admin-note');
+        if(!input.value.trim()) return;
+        try {
+          await Orders.adminAddNote(orderId, input.value);
+          UI.toast('Заметка добавлена','success');
+          UI.closeModal();
+          openOrderModal(orderId, 'admin');
+        } catch(err){ UI.toast(err.message,'error'); }
+      };
+    }
+
+    // Превью комиссии
+    const fpInput = modal.querySelector('#final-price');
+    const commPrev = modal.querySelector('#commission-preview');
+    if(fpInput && commPrev){
+      fpInput.addEventListener('input', () => {
+        const v = Number(fpInput.value) || 0;
+        commPrev.textContent = UI.formatMoney(Math.max(10, Math.round(v*0.10)));
+      });
+    }
+
+    // Звёзды отзыва
+    const starsInput = modal.querySelector('#stars-input');
+    if(starsInput){
+      const ratingInput = modal.querySelector('input[name="rating"]');
+      starsInput.querySelectorAll('span').forEach(sp => {
+        sp.onclick = () => {
+          const v = Number(sp.dataset.v);
+          ratingInput.value = v;
+          starsInput.querySelectorAll('span').forEach(s => {
+            s.classList.toggle('active', Number(s.dataset.v) <= v);
+          });
+        };
+      });
+      starsInput.querySelector('[data-v="5"]').click();
+    }
+
+    const reviewForm = modal.querySelector('#review-form');
+    if(reviewForm){
+      reviewForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(reviewForm);
+        try {
+          await Reviews.create(orderId, fd.get('rating'), fd.get('text'));
+          UI.toast('Спасибо за отзыв!','success');
+          UI.closeModal();
+          render();
+        } catch(err){ UI.toast(err.message,'error'); }
+      });
+    }
+
+  } catch(err){
+    UI.toast(err.message || 'Ошибка','error');
+  }
+}
+
+/* ---------- ВХОД МАСТЕРА ---------- */
+function renderMasterLogin(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `
+    <div class="container" style="max-width:440px">
+      <h2 class="section-title">Вход для мастеров</h2>
+      <div class="card">
+        <form id="master-login-form">
+          <div class="form-group" data-field="phone">
+            <label class="form-label">Номер телефона</label>
+            <input type="tel" class="form-input" name="phone" placeholder="+992 XX XXX XX XX" required>
+            <div class="form-error">Введите номер телефона</div>
+          </div>
+          <div class="form-group" data-field="password">
+            <label class="form-label">Пароль</label>
+            <input type="password" class="form-input" name="password" required>
+            <div class="form-error">Введите пароль</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        </form>
+        <div class="divider"></div>
+        <div class="text-center">
+          <div class="text-muted mb-2">Ещё нет аккаунта?</div>
+          <button class="btn btn-ghost" onclick="Router.go('master-register')">Зарегистрироваться</button>
+        </div>
+      </div>
+    </div>
+  `;
+  s.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      await Auth.loginMaster(fd.get('phone'), fd.get('password'));
+      UI.toast('Добро пожаловать!','success');
+      Router.go('master-dashboard');
+    } catch(err){ UI.toast(err.message,'error'); }
+  });
+  return s;
+}
+
+/* ---------- РЕГИСТРАЦИЯ МАСТЕРА ---------- */
+function renderMasterRegister(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `
+    <div class="container" style="max-width:640px">
+      <h2 class="section-title">Регистрация мастера</h2>
+      <p class="section-sub">После регистрации ваш аккаунт проверит администратор</p>
+      <div class="card">
+        <form id="master-reg-form">
+          <div class="form-group" data-field="name">
+            <label class="form-label">Имя и фамилия <span class="req">*</span></label>
+            <input type="text" class="form-input" name="name" maxlength="60" required>
+          </div>
+          <div class="form-group" data-field="phone">
+            <label class="form-label">Номер телефона <span class="req">*</span></label>
+            <input type="tel" class="form-input" name="phone" placeholder="+992 XX XXX XX XX" required>
+          </div>
+          <div class="form-group" data-field="password">
+            <label class="form-label">Пароль <span class="req">*</span></label>
+            <input type="password" class="form-input" name="password" minlength="6" required>
+            <div class="form-hint">Минимум 6 символов</div>
+          </div>
+          <div class="form-group" data-field="categories">
+            <label class="form-label">Категории услуг <span class="req">*</span></label>
+            <div id="cat-checkboxes" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px"></div>
+          </div>
+          <div class="form-group" data-field="districts">
+            <label class="form-label">Районы работы <span class="req">*</span></label>
+            <div id="dist-checkboxes" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Опыт работы</label>
+            <input type="text" class="form-input" name="experience" placeholder="Например: 5 лет" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Цена от (сомони)</label>
+            <input type="number" class="form-input" name="priceFrom" min="0" placeholder="100">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Описание услуг</label>
+            <textarea class="form-textarea" name="description" maxlength="1000" placeholder="Расскажите, какие работы выполняете"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const catBox = s.querySelector('#cat-checkboxes');
+  CATEGORIES.forEach(c => {
+    const l = document.createElement('label');
+    l.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px;background:var(--light);border-radius:var(--radius-sm);cursor:pointer;font-size:13px';
+    l.innerHTML = `<input type="checkbox" name="categories" value="${c.id}"> <span>${c.icon} ${Security.escape(c.name)}</span>`;
+    catBox.appendChild(l);
+  });
+
+  const distBox = s.querySelector('#dist-checkboxes');
+  DISTRICTS.forEach(d => {
+    const l = document.createElement('label');
+    l.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px;background:var(--light);border-radius:var(--radius-sm);cursor:pointer;font-size:13px';
+    l.innerHTML = `<input type="checkbox" name="districts" value="${Security.escape(d)}"> <span>${Security.escape(d)}</span>`;
+    distBox.appendChild(l);
+  });
+
+  s.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const fd = new FormData(form);
+    const categories = Array.from(form.querySelectorAll('input[name="categories"]:checked')).map(i => i.value);
+    const districts = Array.from(form.querySelectorAll('input[name="districts"]:checked')).map(i => i.value);
+
+    let valid = true;
+    const check = (f, c) => {
+      const g = form.querySelector(`[data-field="${f}"]`);
+      if(!c){ g.classList.add('invalid'); valid = false; } else g.classList.remove('invalid');
+    };
+    check('name', fd.get('name').trim().length >= 2);
+    check('phone', Security.validatePhone(fd.get('phone')));
+    check('password', fd.get('password').length >= 6);
+    check('categories', categories.length > 0);
+    check('districts', districts.length > 0);
+
+    if(!valid){ UI.toast('Заполните обязательные поля','error'); return; }
+
+    try {
+      await Auth.registerMaster({
+        name: fd.get('name'), phone: fd.get('phone'), password: fd.get('password'),
+        categories, districts, experience: fd.get('experience'),
+        description: fd.get('description'), priceFrom: fd.get('priceFrom')
+      });
+      UI.toast('Регистрация успешна! Ожидайте проверки.','success');
+      Router.go('master-dashboard');
+    } catch(err){ UI.toast(err.message,'error'); }
+  });
+
+  return s;
+}
+
+/* ---------- КАБИНЕТ МАСТЕРА ---------- */
+function renderMasterDashboard(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `<div class="container"><div id="md-content"><div class="empty"><div class="loading"></div></div></div></div>`;
+
+  (async () => {
+    const content = s.querySelector('#md-content');
+    if(!Auth.isMaster()){
+      Router.go('master-login');
+      return;
+    }
+    const master = await Masters.getForCurrentUser();
+    if(!master){ content.innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-title">Профиль не найден</div></div>'; return; }
+
+    const unread = await Notifications.countUnread(Auth.current.id);
+    const allOrders = await Orders.getForCurrent();
+    const available = allOrders.filter(o => ['new','searching','offers'].includes(o.status) && !o.offers.some(offer => offer.masterId === master.id) && o.assignedMasterId !== master.id);
+    const myOffers = allOrders.filter(o => o.offers.some(offer => offer.masterId === master.id));
+    const assigned = allOrders.filter(o => o.assignedMasterId === master.id && o.status !== 'done' && o.status !== 'cancelled');
+    const completed = allOrders.filter(o => o.assignedMasterId === master.id && o.status === 'done');
+    const notifs = await Notifications.getForUser(Auth.current.id);
+
+    content.innerHTML = `
+      <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px">Кабинет мастера</h2>
+          <div class="text-muted" style="font-size:14px">${Security.escape(master.name)} · ${UI.masterStatusBadge(master.status)}</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="notif-btn">🔔 Уведомления ${unread ? `<span class="tab-badge">${unread}</span>` : ''}</button>
+          <button class="btn btn-secondary" id="profile-btn">⚙ Профиль</button>
+        </div>
+      </div>
+
+      ${master.status !== 'approved' ? `
+        <div class="card" style="background:#fef3c7;border-left:4px solid var(--warning)">
+          <strong>⏳ ${MASTER_STATUSES[master.status].label}</strong>
+          <div class="text-muted mt-2" style="font-size:14px">
+            ${master.status === 'pending' ? 'Администратор проверит вашу заявку. После одобрения вы сможете получать заказы.' : ''}
+            ${master.status === 'rejected' ? 'К сожалению, ваша регистрация отклонена. Свяжитесь с администрацией.' : ''}
+            ${master.status === 'blocked' ? 'Ваш аккаунт заблокирован.' : ''}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">${available.length}</div><div class="stat-label">Доступно заявок</div></div>
+        <div class="stat-card green"><div class="stat-value">${myOffers.length}</div><div class="stat-label">Моих откликов</div></div>
+        <div class="stat-card orange"><div class="stat-value">${assigned.length}</div><div class="stat-label">Активных заказов</div></div>
+        <div class="stat-card red"><div class="stat-value">${completed.length}</div><div class="stat-label">Выполнено</div></div>
+      </div>
+
+      <div class="tabs" id="master-tabs">
+        <div class="tab active" data-tab="available">Доступные ${available.length?`<span class="tab-badge">${available.length}</span>`:''}</div>
+        <div class="tab" data-tab="offers">Мои отклики</div>
+        <div class="tab" data-tab="assigned">Активные</div>
+        <div class="tab" data-tab="completed">Выполненные</div>
+      </div>
+
+      <div id="tab-available"></div>
+      <div id="tab-offers" class="hidden"></div>
+      <div id="tab-assigned" class="hidden"></div>
+      <div id="tab-completed" class="hidden"></div>
+    `;
+
+    const renderList = (list, emptyText) => {
+      if(!list.length) return `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">${emptyText}</div></div>`;
+      return `<div class="orders-list">${list.sort((a,b)=>b.createdAt-a.createdAt).map(o => {
+        const masked = Orders.maskForMaster(o, master);
+        const myOffer = o.offers.find(offer => offer.masterId === master.id);
+        return `
+          <div class="order-item" data-id="${Security.escape(o.id)}">
+            <div class="order-head">
+              <span class="order-id">${Security.escape(o.id)}</span>
+              ${UI.statusBadge(o.status)}
+            </div>
+            <div class="order-meta">
+              <strong>${UI.categoryIcon(o.category)} ${Security.escape(UI.categoryName(o.category))}</strong> · ${Security.escape(o.district)}<br>
+              ${Security.escape(masked.address)}<br>
+              ${UI.formatDate(o.createdAt)}
+              ${myOffer ? `<div style="color:var(--secondary);font-size:12px;margin-top:4px">✓ Ваш отклик: ${UI.formatMoney(myOffer.price)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    };
+
+    content.querySelector('#tab-available').innerHTML = renderList(available, 'Нет доступных заявок в ваших категориях и районах');
+    content.querySelector('#tab-offers').innerHTML = renderList(myOffers, 'Вы ещё не отправляли отклики');
+    content.querySelector('#tab-assigned').innerHTML = renderList(assigned, 'Нет активных заказов');
+    content.querySelector('#tab-completed').innerHTML = renderList(completed, 'Нет выполненных заказов');
+
+    content.querySelectorAll('.order-item').forEach(el => {
+      el.onclick = () => openOrderModal(el.dataset.id, 'master');
+    });
+
+    content.querySelectorAll('#master-tabs .tab').forEach(t => {
+      t.onclick = () => {
+        content.querySelectorAll('#master-tabs .tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        ['available','offers','assigned','completed'].forEach(k => {
+          content.querySelector('#tab-'+k).classList.toggle('hidden', k !== t.dataset.tab);
+        });
+      };
+    });
+
+    content.querySelector('#notif-btn').onclick = () => openNotificationsModal();
+    content.querySelector('#profile-btn').onclick = () => openMasterProfileModal(master);
+  })();
+
+  return s;
+}
+
+/* ---------- МОДАЛКА УВЕДОМЛЕНИЙ ---------- */
+async function openNotificationsModal(){
+  if(!Auth.isAuth()) return;
+  const notifs = await Notifications.getForUser(Auth.current.id);
+  const html = `
+    <div class="modal-head">
+      <h3>Уведомления</h3>
+      <button class="modal-close" onclick="UI.closeModal()">×</button>
+    </div>
+    <div class="modal-body" style="padding:0">
+      ${notifs.length ? `
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <span class="text-muted" style="font-size:13px">${notifs.length} шт.</span>
+          <button class="btn btn-ghost btn-sm" id="mark-all-read">Прочитать все</button>
+        </div>
+        ${notifs.map(n => `
+          <div class="notif-item ${n.read?'':'unread'}" data-id="${Security.escape(n.id)}" data-link='${JSON.stringify(n.link||{}).replace(/'/g,"&#39;")}'>
+            <div class="notif-icon">${({new_order:'🆕',new_offer:'📨',assigned:'✓',status_changed:'🔄',master_status:'👤',new_master:'👷',order_declined:'✖'}[n.type]||'🔔')}</div>
+            <div class="notif-body">
+              <div class="notif-title"></div>
+              <div class="notif-text"></div>
+              <div class="notif-time">${UI.formatDate(n.createdAt)}</div>
+            </div>
+          </div>
+        `).join('')}
+      ` : `<div class="empty"><div class="empty-icon">🔔</div><div class="empty-title">Нет уведомлений</div></div>`}
+    </div>
+  `;
+  const modal = UI.openModal(html);
+  // Безопасная вставка текстов
+  modal.querySelectorAll('.notif-item').forEach(el => {
+    const id = el.dataset.id;
+    const n = notifs.find(x => x.id === id);
+    if(!n) return;
+    el.querySelector('.notif-title').textContent = n.title;
+    el.querySelector('.notif-text').textContent = n.message;
+    el.onclick = async () => {
+      await Notifications.markRead(id);
+      UI.closeModal();
+      const link = n.link;
+      if(link && link.type === 'order'){
+        openOrderModal(link.id, Auth.current.role);
+      }
+      render();
+    };
+  });
+  const markAll = modal.querySelector('#mark-all-read');
+  if(markAll){
+    markAll.onclick = async () => {
+      await Notifications.markAllRead(Auth.current.id);
+      UI.closeModal();
+      render();
+    };
+  }
+}
+
+/* ---------- МОДАЛКА ПРОФИЛЯ МАСТЕРА ---------- */
+async function openMasterProfileModal(master){
+  const reviews = await Reviews.forMaster(master.id);
+  const html = `
+    <div class="modal-head">
+      <h3>Мой профиль</h3>
+      <button class="modal-close" onclick="UI.closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-row"><span class="info-label">Имя</span><span class="info-value">${Security.escape(master.name)}</span></div>
+      <div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${Security.escape(master.phone)}</span></div>
+      <div class="info-row"><span class="info-label">Статус</span><span class="info-value">${UI.masterStatusBadge(master.status)}</span></div>
+      <div class="info-row"><span class="info-label">Рейтинг</span><span class="info-value">${master.rating ? '★ '+master.rating.toFixed(1)+' ('+master.reviewsCount+')' : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Выполнено заказов</span><span class="info-value">${master.completedOrders||0}</span></div>
+
+      <form id="profile-form" class="mt-4">
+        <div class="info-label mb-2">Категории услуг</div>
+        <div id="cat-box" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-bottom:16px"></div>
+
+        <div class="info-label mb-2">Районы работы</div>
+        <div id="dist-box" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:16px"></div>
+
+        <div class="form-group">
+          <label class="form-label">Опыт работы</label>
+          <input type="text" class="form-input" name="experience" value="${Security.escape(master.experience||'')}" maxlength="100">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Цена от (сомони)</label>
+          <input type="number" class="form-input" name="priceFrom" value="${master.priceFrom||''}" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Описание услуг</label>
+          <textarea class="form-textarea" name="description" maxlength="1000">${Security.escape(master.description||'')}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Сохранить изменения</button>
+      </form>
+
+      ${reviews.length ? `
+        <div class="divider"></div>
+        <div class="info-label mb-2">Отзывы клиентов (${reviews.length})</div>
+        ${reviews.slice(0,5).map(r => `
+          <div class="review">
+            <div class="review-head">
+              <span class="review-author">${Security.escape(r.clientName)}</span>
+              <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+            </div>
+            ${r.text ? `<div class="review-text">${Security.escape(r.text)}</div>` : ''}
+          </div>
+        `).join('')}
+      ` : ''}
+    </div>
+  `;
+  const modal = UI.openModal(html);
+
+  const catBox = modal.querySelector('#cat-box');
+  CATEGORIES.forEach(c => {
+    const l = document.createElement('label');
+    l.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px;background:var(--light);border-radius:var(--radius-sm);cursor:pointer;font-size:13px';
+    l.innerHTML = `<input type="checkbox" name="categories" value="${c.id}" ${master.categories.includes(c.id)?'checked':''}> <span>${c.icon} ${Security.escape(c.name)}</span>`;
+    catBox.appendChild(l);
+  });
+  const distBox = modal.querySelector('#dist-box');
+  DISTRICTS.forEach(d => {
+    const l = document.createElement('label');
+    l.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px;background:var(--light);border-radius:var(--radius-sm);cursor:pointer;font-size:13px';
+    l.innerHTML = `<input type="checkbox" name="districts" value="${Security.escape(d)}" ${master.districts.includes(d)?'checked':''}> <span>${Security.escape(d)}</span>`;
+    distBox.appendChild(l);
+  });
+
+  modal.querySelector('#profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const fd = new FormData(form);
+    const categories = Array.from(form.querySelectorAll('input[name="categories"]:checked')).map(i => i.value);
+    const districts = Array.from(form.querySelectorAll('input[name="districts"]:checked')).map(i => i.value);
+    if(!categories.length || !districts.length){ UI.toast('Выберите категории и районы','error'); return; }
+    try {
+      await Masters.updateProfile({categories, districts, experience: fd.get('experience'), description: fd.get('description'), priceFrom: fd.get('priceFrom')});
+      UI.toast('Профиль обновлён','success');
+      UI.closeModal();
+      render();
+    } catch(err){ UI.toast(err.message,'error'); }
+  });
+}
+
+/* ---------- ВХОД АДМИНА ---------- */
+function renderAdminLogin(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `
+    <div class="container" style="max-width:440px">
+      <h2 class="section-title">Административная панель</h2>
+      <div class="card">
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label class="form-label">Логин</label>
+            <input type="text" class="form-input" name="username" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Пароль</label>
+            <input type="password" class="form-input" name="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Войти</button>
+          <div class="form-hint text-center mt-3">По умолчанию: admin / admin123</div>
+        </form>
+      </div>
+    </div>
+  `;
+  s.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      await Auth.loginAdmin(fd.get('username'), fd.get('password'));
+      UI.toast('Добро пожаловать, администратор!','success');
+      Router.go('admin-dashboard');
+    } catch(err){ UI.toast(err.message,'error'); }
+  });
+  return s;
+}
+
+/* ---------- АДМИН-ПАНЕЛЬ ---------- */
+function renderAdminDashboard(){
+  const s = document.createElement('section');
+  s.className = 'section';
+  s.innerHTML = `<div class="container"><div id="ad-content"><div class="empty"><div class="loading"></div></div></div></div>`;
+
+  (async () => {
+    const content = s.querySelector('#ad-content');
+    if(!Auth.isAdmin()){ Router.go('admin-login'); return; }
+
+    const orders = await Orders.getAll();
+    const masters = await Masters.getAll();
+    const unread = await Notifications.countUnread(Auth.current.id);
+    const doneOrders = orders.filter(o => o.status === 'done');
+    const totalRevenue = doneOrders.reduce((s,o) => s + (o.finalPrice||0), 0);
+    const totalCommission = doneOrders.reduce((s,o) => s + (o.commission||0), 0);
+
+    content.innerHTML = `
+      <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px">Админ-панель</h2>
+          <div class="text-muted" style="font-size:14px">Точка услуг · Худжанд</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="notif-btn">🔔 ${unread?`<span class="tab-badge">${unread}</span>`:''}</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">${orders.length}</div><div class="stat-label">Всего заявок</div></div>
+        <div class="stat-card orange"><div class="stat-value">${orders.filter(o=>['new','searching','offers'].includes(o.status)).length}</div><div class="stat-label">Требуют внимания</div></div>
+        <div class="stat-card green"><div class="stat-value">${masters.filter(m=>m.status==='approved').length}</div><div class="stat-label">Активных мастеров</div></div>
+        <div class="stat-card red"><div class="stat-value">${masters.filter(m=>m.status==='pending').length}</div><div class="stat-label">Ожидают проверки</div></div>
+        <div class="stat-card"><div class="stat-value">${UI.formatMoney(totalRevenue)}</div><div class="stat-label">Оборот (выполнено)</div></div>
+        <div class="stat-card green"><div class="stat-value">${UI.formatMoney(totalCommission)}</div><div class="stat-label">Комиссия сервиса</div></div>
+      </div>
+
+      <div class="tabs" id="admin-tabs">
+        <div class="tab active" data-tab="orders">Заявки (${orders.length})</div>
+        <div class="tab" data-tab="masters">Мастера (${masters.length})</div>
+        <div class="tab" data-tab="pending">Проверка (${masters.filter(m=>m.status==='pending').length})</div>
+        <div class="tab" data-tab="finance">Финансы</div>
+      </div>
+
+      <div id="tab-orders"></div>
+      <div id="tab-masters" class="hidden"></div>
+      <div id="tab-pending" class="hidden"></div>
+      <div id="tab-finance" class="hidden"></div>
+    `;
+
+    // Фильтры заявок
+    const tabOrders = content.querySelector('#tab-orders');
+    tabOrders.innerHTML = `
+      <div class="card">
+        <div class="flex gap-2 flex-wrap">
+          <input type="text" class="form-input" id="search-input" placeholder="🔍 Поиск по номеру, имени, адресу..." style="flex:1;min-width:200px">
+          <select class="form-select" id="filter-status" style="width:auto">
+            <option value="">Все статусы</option>
+            ${Object.entries(ORDER_STATUSES).map(([k,v]) => `<option value="${k}">${v.label}</option>`).join('')}
+          </select>
+          <select class="form-select" id="filter-category" style="width:auto">
+            <option value="">Все категории</option>
+            ${CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div id="orders-result"></div>
+    `;
+
+    const renderOrders = () => {
+      const q = tabOrders.querySelector('#search-input').value.toLowerCase();
+      const st = tabOrders.querySelector('#filter-status').value;
+      const cat = tabOrders.querySelector('#filter-category').value;
+      let list = orders.slice();
+      if(q) list = list.filter(o => o.id.toLowerCase().includes(q) || o.clientName.toLowerCase().includes(q) || o.address.toLowerCase().includes(q) || o.description.toLowerCase().includes(q));
+      if(st) list = list.filter(o => o.status === st);
+      if(cat) list = list.filter(o => o.category === cat);
+      list.sort((a,b) => b.createdAt - a.createdAt);
+
+      const res = tabOrders.querySelector('#orders-result');
+      if(!list.length){
+        res.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Заявки не найдены</div></div>`;
+        return;
+      }
+      res.innerHTML = `<div class="orders-list">${list.map(o => `
+        <div class="order-item" data-id="${Security.escape(o.id)}">
+          <div class="order-head">
+            <span class="order-id">${Security.escape(o.id)}</span>
+            ${UI.statusBadge(o.status)}
+          </div>
+          <div class="order-meta">
+            <strong>${UI.categoryIcon(o.category)} ${Security.escape(UI.categoryName(o.category))}</strong> · ${Security.escape(o.district)}<br>
+            Клиент: ${Security.escape(o.clientName)} · ${Security.escape(o.clientPhone)}<br>
+            ${UI.formatDate(o.createdAt)}${o.offers.length ? ` · Откликов: ${o.offers.length}` : ''}
+          </div>
+        </div>
+      `).join('')}</div>`;
+      res.querySelectorAll('.order-item').forEach(el => {
+        el.onclick = () => openOrderModal(el.dataset.id, 'admin');
+      });
+    };
+    renderOrders();
+    tabOrders.querySelector('#search-input').addEventListener('input', renderOrders);
+    tabOrders.querySelector('#filter-status').addEventListener('change', renderOrders);
+    tabOrders.querySelector('#filter-category').addEventListener('change', renderOrders);
+
+    // Мастера
+    const tabMasters = content.querySelector('#tab-masters');
+    const approved = masters.filter(m => m.status === 'approved' || m.status === 'blocked');
+    tabMasters.innerHTML = approved.length ? `<div id="masters-list"></div>` : `<div class="empty"><div class="empty-icon">👷</div><div class="empty-title">Нет мастеров</div></div>`;
+    if(approved.length){
+      const ml = tabMasters.querySelector('#masters-list');
+      ml.innerHTML = approved.map(m => `
+        <div class="master-card" data-id="${Security.escape(m.id)}">
+          <div class="master-head">
+            <div>
+              <div class="master-name">${Security.escape(m.name)}</div>
+              <div class="master-spec">${m.categories.map(c => UI.categoryName(c)).join(', ')}</div>
+            </div>
+            ${UI.masterStatusBadge(m.status)}
+          </div>
+          <div class="master-info">
+            📞 <strong>${Security.escape(m.phone)}</strong> · 📍 ${m.districts.map(Security.escape).join(', ')}<br>
+            ${m.experience ? `🎓 Опыт: ${Security.escape(m.experience)} · ` : ''}💰 От ${UI.formatMoney(m.priceFrom)}<br>
+            ${m.rating ? `★ ${m.rating.toFixed(1)} (${m.reviewsCount} отзывов) · ` : ''}✅ Выполнено: ${m.completedOrders||0}
+          </div>
+          <div class="master-actions">
+            <button class="btn btn-secondary btn-sm" data-act="view">Подробнее</button>
+            ${m.status === 'approved' ? `<button class="btn btn-warning btn-sm" data-act="block">Заблокировать</button>` : ''}
+            ${m.status === 'blocked' ? `<button class="btn btn-success btn-sm" data-act="unblock">Разблокировать</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      ml.querySelectorAll('.master-card').forEach(card => {
+        card.querySelector('[data-act="view"]').onclick = () => openMasterAdminModal(card.dataset.id);
+        card.querySelector('[data-act="block"]')?.addEventListener('click', async () => {
+          if(!confirm('Заблокировать мастера?')) return;
+          await Masters.adminUpdateStatus(card.dataset.id, 'blocked');
+          UI.toast('Мастер заблокирован','info');
+          render();
+        });
+        card.querySelector('[data-act="unblock"]')?.addEventListener('click', async () => {
+          await Masters.adminUpdateStatus(card.dataset.id, 'approved');
+          UI.toast('Мастер разблокирован','success');
+          render();
+        });
+      });
+    }
+
+    // Проверка мастеров
+    const tabPending = content.querySelector('#tab-pending');
+    const pending = masters.filter(m => m.status === 'pending');
+    tabPending.innerHTML = pending.length ? `<div id="pending-list"></div>` : `<div class="empty"><div class="empty-icon">✓</div><div class="empty-title">Все мастера проверены</div></div>`;
+    if(pending.length){
+      const pl = tabPending.querySelector('#pending-list');
+      pl.innerHTML = pending.map(m => `
+        <div class="master-card">
+          <div class="master-head">
+            <div>
+              <div class="master-name">${Security.escape(m.name)}</div>
+              <div class="master-spec">${m.categories.map(c => UI.categoryName(c)).join(', ')}</div>
+            </div>
+            ${UI.masterStatusBadge(m.status)}
+          </div>
+          <div class="master-info">
+            📞 <strong>${Security.escape(m.phone)}</strong> · 📍 ${m.districts.map(Security.escape).join(', ')}<br>
+            ${m.experience ? `🎓 Опыт: ${Security.escape(m.experience)}<br>` : ''}
+            💰 От ${UI.formatMoney(m.priceFrom)}<br>
+            ${m.description ? `📝 ${Security.escape(m.description)}<br>` : ''}
+            📅 Регистрация: ${UI.formatDate(m.createdAt)}
+          </div>
+          <div class="master-actions">
+            <button class="btn btn-success btn-sm" data-act="approve">✓ Одобрить</button>
+            <button class="btn btn-danger btn-sm" data-act="reject">✕ Отклонить</button>
+            <button class="btn btn-secondary btn-sm" data-act="view">Подробнее</button>
+          </div>
+        </div>
+      `).join('');
+      pl.querySelectorAll('.master-card').forEach(card => {
+        const id = pending.find(m => m.name === card.querySelector('.master-name').textContent)?.id;
+        card.querySelector('[data-act="approve"]').onclick = async () => {
+          await Masters.adminUpdateStatus(id, 'approved');
+          UI.toast('Мастер одобрен','success');
+          render();
+        };
+        card.querySelector('[data-act="reject"]').onclick = async () => {
+          if(!confirm('Отклонить мастера?')) return;
+          await Masters.adminUpdateStatus(id, 'rejected');
+          UI.toast('Мастер отклонён','info');
+          render();
+        };
+        card.querySelector('[data-act="view"]').onclick = () => openMasterAdminModal(id);
+      });
+    }
+
+    // Финансы
+    const tabFinance = content.querySelector('#tab-finance');
+    const done = orders.filter(o => o.status === 'done');
+    tabFinance.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">${done.length}</div><div class="stat-label">Выполненных заказов</div></div>
+        <div class="stat-card green"><div class="stat-value">${UI.formatMoney(totalRevenue)}</div><div class="stat-label">Общая сумма работ</div></div>
+        <div class="stat-card orange"><div class="stat-value">${UI.formatMoney(totalCommission)}</div><div class="stat-label">Комиссия сервиса</div></div>
+        <div class="stat-card red"><div class="stat-value">${UI.formatMoney(done.reduce((s,o)=>s+(o.materialsPrice||0),0))}</div><div class="stat-label">Материалы (без комиссии)</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Выполненные заказы</div>
+        ${done.length ? `
+          <div class="orders-list">
+            ${done.sort((a,b)=>b.completedAt-a.createdAt).map(o => `
+              <div class="order-item" data-id="${Security.escape(o.id)}">
+                <div class="order-head">
+                  <span class="order-id">${Security.escape(o.id)}</span>
+                  <span style="color:var(--secondary);font-weight:700">${UI.formatMoney(o.commission)}</span>
+                </div>
+                <div class="order-meta">
+                  <strong>${UI.categoryName(o.category)}</strong> · ${Security.escape(o.district)}<br>
+                  Работа: ${UI.formatMoney(o.finalPrice)} · Материалы: ${UI.formatMoney(o.materialsPrice)}<br>
+                  Мастер: ${Security.escape((masters.find(m=>m.id===o.assignedMasterId)||{}).name || '—')}<br>
+                  ${UI.formatDate(o.completedAt || o.updatedAt)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="empty"><div class="empty-icon">💰</div><div class="empty-title">Пока нет выполненных заказов</div></div>`}
+      </div>
+    `;
+    tabFinance.querySelectorAll('.order-item').forEach(el => {
+      el.onclick = () => openOrderModal(el.dataset.id, 'admin');
+    });
+
+    // Переключение вкладок
+    content.querySelectorAll('#admin-tabs .tab').forEach(t => {
+      t.onclick = () => {
+        content.querySelectorAll('#admin-tabs .tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        ['orders','masters','pending','finance'].forEach(k => {
+          content.querySelector('#tab-'+k).classList.toggle('hidden', k !== t.dataset.tab);
+        });
+      };
+    });
+
+    content.querySelector('#notif-btn').onclick = () => openNotificationsModal();
+  })();
+
+  return s;
+}
+
+/* ---------- МОДАЛКА МАСТЕРА (АДМИН) ---------- */
+async function openMasterAdminModal(masterId){
+  const m = await Masters.getById(masterId);
+  if(!m){ UI.toast('Мастер не найден','error'); return; }
+  const reviews = await Reviews.forMaster(masterId);
+  const orders = (await Orders.getAll()).filter(o => o.assignedMasterId === masterId);
+
+  const html = `
+    <div class="modal-head">
+      <h3>Мастер: ${Security.escape(m.name)}</h3>
+      <button class="modal-close" onclick="UI.closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${Security.escape(m.phone)}</span></div>
+      <div class="info-row"><span class="info-label">Статус</span><span class="info-value">${UI.masterStatusBadge(m.status)}</span></div>
+      <div class="info-row"><span class="info-label">Категории</span><span class="info-value">${m.categories.map(c => UI.categoryName(c)).join(', ')}</span></div>
+      <div class="info-row"><span class="info-label">Районы</span><span class="info-value">${m.districts.map(Security.escape).join(', ')}</span></div>
+      <div class="info-row"><span class="info-label">Опыт</span><span class="info-value">${Security.escape(m.experience||'—')}</span></div>
+      <div class="info-row"><span class="info-label">Цена от</span><span class="info-value">${UI.formatMoney(m.priceFrom)}</span></div>
+      <div class="info-row"><span class="info-label">Рейтинг</span><span class="info-value">${m.rating ? '★ '+m.rating.toFixed(1)+' ('+m.reviewsCount+')' : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Выполнено</span><span class="info-value">${m.completedOrders||0}</span></div>
+      <div class="info-row"><span class="info-label">Регистрация</span><span class="info-value">${UI.formatDate(m.createdAt)}</span></div>
+
+      ${m.description ? `<div class="divider"></div><div class="info-label mb-2">Описание</div><div style="background:var(--light);padding:12px;border-radius:var(--radius-sm);font-size:14px;white-space:pre-wrap"></div>` : ''}
+
+      ${m.photos && m.photos.length ? `
+        <div class="divider"></div><div class="info-label mb-2">Фото работ</div>
+        <div class="photo-gallery">${m.photos.map(p => `<img src="${p}" onclick="UI.lightbox('${p.replace(/'/g,"\\'")}')">`).join('')}</div>
+      ` : ''}
+
+      ${reviews.length ? `
+        <div class="divider"></div><div class="info-label mb-2">Отзывы (${reviews.length})</div>
+        ${reviews.slice(0,5).map(r => `
+          <div class="review">
+            <div class="review-head">
+              <span class="review-author">${Security.escape(r.clientName)}</span>
+              <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+            </div>
+            ${r.text ? `<div class="review-text">${Security.escape(r.text)}</div>` : ''}
+          </div>
+        `).join('')}
+      ` : ''}
+
+      ${orders.length ? `
+        <div class="divider"></div><div class="info-label mb-2">История заказов (${orders.length})</div>
+        <div class="orders-list">
+          ${orders.slice(0,10).map(o => `
+            <div class="order-item" data-id="${Security.escape(o.id)}">
+              <div class="order-head">
+                <span class="order-id">${Security.escape(o.id)}</span>
+                ${UI.statusBadge(o.status)}
+              </div>
+              <div class="order-meta">${UI.categoryName(o.category)} · ${UI.formatDate(o.createdAt)}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="divider"></div>
+      <div class="btn-group">
+        ${m.status === 'pending' ? `<button class="btn btn-success" id="approve-btn">Одобрить</button><button class="btn btn-danger" id="reject-btn">Отклонить</button>` : ''}
+        ${m.status === 'approved' ? `<button class="btn btn-warning" id="block-btn">Заблокировать</button>` : ''}
+        ${m.status === 'blocked' ? `<button class="btn btn-success" id="unblock-btn">Разблокировать</button>` : ''}
+        ${m.status === 'rejected' ? `<button class="btn btn-success" id="reapprove-btn">Одобрить</button>` : ''}
+      </div>
+    </div>
+  `;
+  const modal = UI.openModal(html);
+  if(m.description){
+    const desc = modal.querySelector('[style*="white-space:pre-wrap"]');
+    if(desc) desc.textContent = m.description;
+  }
+  modal.querySelectorAll('.order-item').forEach(el => {
+    el.onclick = () => { UI.closeModal(); openOrderModal(el.dataset.id, 'admin'); };
+  });
+  modal.querySelector('#approve-btn')?.addEventListener('click', async () => {
+    await Masters.adminUpdateStatus(masterId, 'approved');
+    UI.toast('Мастер одобрен','success');
+    UI.closeModal(); render();
+  });
+  modal.querySelector('#reject-btn')?.addEventListener('click', async () => {
+    if(!confirm('Отклонить мастера?')) return;
+    await Masters.adminUpdateStatus(masterId, 'rejected');
+    UI.toast('Мастер отклонён','info');
+    UI.closeModal(); render();
+  });
+  modal.querySelector('#block-btn')?.addEventListener('click', async () => {
+    if(!confirm('Заблокировать мастера?')) return;
+    await Masters.adminUpdateStatus(masterId, 'blocked');
+    UI.toast('Мастер заблокирован','info');
+    UI.closeModal(); render();
+  });
+  modal.querySelector('#unblock-btn')?.addEventListener('click', async () => {
+    await Masters.adminUpdateStatus(masterId, 'approved');
+    UI.toast('Мастер разблокирован','success');
+    UI.closeModal(); render();
+  });
+  modal.querySelector('#reapprove-btn')?.addEventListener('click', async () => {
+    await Masters.adminUpdateStatus(masterId, 'approved');
+    UI.toast('Мастер одобрен','success');
+    UI.closeModal(); render();
+  });
+}
+
+/* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
+(async function init(){
+  try {
+    await DB.init();
+    await Auth.init();
+    render();
+    // Периодическое обновление (имитация real-time)
+    setInterval(() => {
+      if(Auth.isAuth() && (Router.view === 'master-dashboard' || Router.view === 'admin-dashboard' || Router.view === 'my-orders')){
+        render();
+      }
+    }, 15000);
+  } catch(err){
+    console.error(err);
+    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Возможно, браузер не поддерживает IndexedDB. Попробуйте другой браузер.</p></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
