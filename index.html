@@ -263,15 +263,29 @@ const Auth = {
       }catch(e){ localStorage.removeItem(this.sessionKey); }
     }
   },
-  async registerClient(name, phone){
+  async registerClient(name, phone, password){
     name = Security.sanitize(name); phone = Security.sanitize(phone);
     if(!name || name.length < 2) throw new Error('Введите имя');
     if(!Security.validatePhone(phone)) throw new Error('Некорректный телефон');
+    if(!password || password.length < 6) throw new Error('Пароль минимум 6 символов');
+    const existing = await Supabase.select('users', `?phone=eq.${encodeURIComponent(phone)}&select=id`);
+    if(existing && existing.length) throw new Error('Этот телефон уже зарегистрирован');
+    const hash = await Security.hashPassword(password);
     const id = 'cl_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
-    await Supabase.insert('users', {id, role:'client', name, phone, password_hash:''});
+    await Supabase.insert('users', {id, role:'client', name, phone, password_hash:hash});
     this.current = {id, role:'client', name};
     localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
     return {id};
+  },
+  async loginClient(phone, password){
+    phone = Security.sanitize(phone);
+    const users = await Supabase.select('users', `?phone=eq.${encodeURIComponent(phone)}&role=eq.client&select=*`);
+    if(!users || !users.length) throw new Error('Клиент не найден');
+    const hash = await Security.hashPassword(password);
+    if(users[0].password_hash !== hash) throw new Error('Неверный пароль');
+    this.current = {id:users[0].id, role:'client', name:users[0].name};
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    return users[0];
   },
   async loginMaster(phone, password){
     phone = Security.sanitize(phone);
@@ -659,7 +673,7 @@ function render(){
   const app = document.getElementById('app');
   app.innerHTML = '';
   app.appendChild(renderHeader());
-  const map = {home:renderHome, order:renderOrderForm, 'my-orders':renderMyOrders, 'master-login':renderMasterLogin, 'master-register':renderMasterRegister, 'master-dashboard':renderMasterDashboard, 'admin-login':renderAdminLogin, 'admin-dashboard':renderAdminDashboard};
+  const map = {home:renderHome, order:renderOrderForm, 'my-orders':renderMyOrders, 'client-login':renderClientLogin, 'client-register':renderClientRegister, 'master-login':renderMasterLogin, 'master-register':renderMasterRegister, 'master-dashboard':renderMasterDashboard, 'admin-login':renderAdminLogin, 'admin-dashboard':renderAdminDashboard};
   app.appendChild((map[Router.view]||renderHome)());
 }
 
@@ -669,7 +683,8 @@ function renderHeader(){
   const nav = h.querySelector('#main-nav');
   if(Auth.isAdmin()){ nav.innerHTML = `<span class="nav-link active" onclick="Router.go('admin-dashboard')">Админ-панель</span><span class="nav-link" onclick="Router.go('home')">На сайт</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
   else if(Auth.isMaster()){ nav.innerHTML = `<span class="nav-link active" onclick="Router.go('master-dashboard')">Кабинет</span><span class="nav-link" onclick="Router.go('home')">На сайт</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
-  else { nav.innerHTML = `<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span>`; }
+  else if(Auth.isClient()){ nav.innerHTML = `<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
+  else { nav.innerHTML = `<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='client-login'?'active':''}" onclick="Router.go('client-login')">Вход</span><span class="nav-link ${Router.view==='client-register'?'active':''}" onclick="Router.go('client-register')">Регистрация</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span>`; }
   return h;
 }
 function doLogout(){ Auth.logout(); UI.toast('Вы вышли из системы','info'); Router.go('home'); }
@@ -691,20 +706,34 @@ function renderHome(){
 function renderOrderForm(){
   const s = document.createElement('section'); s.className='section';
   const prefCat = sessionStorage.getItem('tochka_pref_category')||''; sessionStorage.removeItem('tochka_pref_category');
-  s.innerHTML = `<div class="container" style="max-width:640px"><h2 class="section-title">Оставить заявку</h2><p class="section-sub">Заполните форму — мы подберём мастера и свяжемся с вами</p><div class="card"><form id="order-form" novalidate><div class="form-group" data-field="category"><label class="form-label">Категория <span class="req">*</span></label><select class="form-select" name="category" required><option value="">Выберите категорию</option>${CATEGORIES.map(c=>`<option value="${c.id}" ${c.id===prefCat?'selected':''}>${c.icon} ${Security.escape(c.name)}</option>`).join('')}</select><div class="form-error">Выберите категорию</div></div><div class="form-group" data-field="name"><label class="form-label">Ваше имя <span class="req">*</span></label><input type="text" class="form-input" name="name" maxlength="60" required><div class="form-error">Введите имя</div></div><div class="form-group" data-field="phone"><label class="form-label">Телефон <span class="req">*</span></label><input type="tel" class="form-input" name="phone" placeholder="+992 XX XXX XX XX" required><div class="form-error">Некорректный номер</div></div><div class="form-group" data-field="district"><label class="form-label">Район <span class="req">*</span></label><select class="form-select" name="district" required><option value="">Выберите район</option>${DISTRICTS.map(d=>`<option value="${Security.escape(d)}">${Security.escape(d)}</option>`).join('')}</select><div class="form-error">Укажите район</div></div><div class="form-group"><label class="form-label">Адрес</label><input type="text" class="form-input" name="address" maxlength="120"></div><div class="form-group" data-field="description"><label class="form-label">Описание <span class="req">*</span></label><textarea class="form-textarea" name="description" maxlength="1000" required></textarea><div class="form-hint">Минимум 10 символов</div><div class="form-error">Опишите подробнее</div></div><div class="form-group"><label class="form-label">Удобное время</label><input type="datetime-local" class="form-input" name="preferredTime"></div><div class="form-group"><label class="form-label">Фотографии</label><div id="photo-upload"></div></div><div class="form-group"><label class="form-label">Комментарий</label><textarea class="form-textarea" name="comment" maxlength="500"></textarea></div><button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Отправить заявку</button></form></div></div>`;
+  s.innerHTML = `<div class="container" style="max-width:640px"><h2 class="section-title">Оставить заявку</h2><p class="section-sub">Заполните форму — мы подберём мастера и свяжемся с вами</p><div class="card"><form id="order-form" novalidate><div class="form-group" data-field="category"><label class="form-label">Категория <span class="req">*</span></label><select class="form-select" name="category" required><option value="">Выберите категорию</option>${CATEGORIES.map(c=>`<option value="${c.id}" ${c.id===prefCat?'selected':''}>${c.icon} ${Security.escape(c.name)}</option>`).join('')}</select><div class="form-error">Выберите категорию</div></div><div class="form-group"><label class="form-label">Адрес</label><input type="text" class="form-input" name="address" maxlength="120"></div><div class="form-group" data-field="description"><label class="form-label">Описание <span class="req">*</span></label><textarea class="form-textarea" name="description" maxlength="1000" required></textarea><div class="form-hint">Минимум 10 символов</div><div class="form-error">Опишите подробнее</div></div><div class="form-group"><label class="form-label">Удобное время</label><input type="datetime-local" class="form-input" name="preferredTime"></div><div class="form-group"><label class="form-label">Фотографии</label><div id="photo-upload"></div></div><div class="form-group"><label class="form-label">Комментарий</label><textarea class="form-textarea" name="comment" maxlength="500"></textarea></div><button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Отправить заявку</button></form></div></div>`;
   const photoUpload = renderFileUpload(()=>{});
   s.querySelector('#photo-upload').appendChild(photoUpload);
   s.querySelector('#order-form').addEventListener('submit', async (e)=>{
     e.preventDefault();
+    if(!Auth.isClient()){
+      UI.toast('Сначала войдите или зарегистрируйтесь','error');
+      Router.go('client-login');
+      return;
+    }
     const form = e.target; const btn = form.querySelector('#submit-btn');
     btn.disabled = true; btn.innerHTML = '<span class="loading"></span> Отправка...';
-    const data = {category:form.category.value, name:form.name.value, phone:form.phone.value, district:form.district.value, address:form.address.value, description:form.description.value, preferredTime:form.preferredTime.value, comment:form.comment.value, photos:photoUpload.getFiles()};
+    const data = {
+      category:form.category.value, 
+      name:Auth.current.name, 
+      phone:Auth.current.phone||'', 
+      district:Auth.current.district||'',
+      address:form.address.value, 
+      description:form.description.value, 
+      preferredTime:form.preferredTime.value, 
+      comment:form.comment.value, 
+      photos:photoUpload.getFiles()
+    };
     let valid = true;
     const check = (f,c)=>{const g=form.querySelector(`[data-field="${f}"]`); if(!c){g.classList.add('invalid');valid=false;}else g.classList.remove('invalid');};
-    check('category',!!data.category); check('name',data.name&&data.name.trim().length>=2); check('phone',Security.validatePhone(data.phone)); check('district',!!data.district); check('description',data.description&&data.description.trim().length>=10);
+    check('category',!!data.category); check('description',data.description&&data.description.trim().length>=10);
     if(!valid){btn.disabled=false;btn.textContent='Отправить заявку';UI.toast('Заполните обязательные поля','error');return;}
     try{
-      if(!Auth.isAuth()) await Auth.registerClient(data.name, data.phone);
       const order = await Orders.create(data);
       UI.toast(`Заявка ${order.id} создана!`,'success','Готово');
       Router.go('my-orders');
@@ -719,13 +748,34 @@ function renderMyOrders(){
   (async()=>{
     try{
       const list = s.querySelector('#orders-list');
-      if(!Auth.isClient()){ list.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Войдите, чтобы видеть заявки</div><button class="btn btn-primary mt-3" onclick="Router.go('order')">Оставить заявку</button></div>`; return; }
+      if(!Auth.isClient()){ list.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Войдите, чтобы видеть заявки</div><button class="btn btn-primary mt-3" onclick="Router.go('client-login')">Войти</button></div>`; return; }
       const orders = await Orders.getForCurrent();
       if(!orders.length){ list.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">У вас пока нет заявок</div><button class="btn btn-primary mt-3" onclick="Router.go('order')">Оставить заявку</button></div>`; return; }
       list.innerHTML = `<div class="orders-list">${orders.map(o=>`<div class="order-item" data-id="${Security.escape(o.id)}"><div class="order-head"><span class="order-id">${Security.escape(o.id)}</span>${UI.statusBadge(o.status)}</div><div class="order-meta"><strong>${UI.categoryIcon(o.category)} ${Security.escape(UI.categoryName(o.category))}</strong> · ${Security.escape(o.district)}<br>${UI.formatDate(o.created_at)}</div></div>`).join('')}</div>`;
       list.querySelectorAll('.order-item').forEach(el=>{el.onclick=()=>openOrderModal(el.dataset.id,'client');});
     }catch(err){UI.toast(err.message,'error');}
   })();
+  return s;
+}
+
+function renderClientLogin(){
+  const s = document.createElement('section'); s.className='section';
+  s.innerHTML = `<div class="container" style="max-width:440px"><h2 class="section-title">Вход для клиентов</h2><div class="card"><form id="client-login-form"><div class="form-group"><label class="form-label">Телефон</label><input type="tel" class="form-input" name="phone" required></div><div class="form-group"><label class="form-label">Пароль</label><input type="password" class="form-input" name="password" required></div><button type="submit" class="btn btn-primary btn-block">Войти</button></form><div class="divider"></div><div class="text-center"><div class="text-muted mb-2">Нет аккаунта?</div><button class="btn btn-ghost" onclick="Router.go('client-register')">Зарегистрироваться</button></div></div></div>`;
+  s.querySelector('form').addEventListener('submit', async (e)=>{e.preventDefault();const fd=new FormData(e.target);try{await Auth.loginClient(fd.get('phone'),fd.get('password'));UI.toast('Добро пожаловать!','success');Router.go('order');}catch(err){UI.toast(err.message,'error');}});
+  return s;
+}
+
+function renderClientRegister(){
+  const s = document.createElement('section'); s.className='section';
+  s.innerHTML = `<div class="container" style="max-width:440px"><h2 class="section-title">Регистрация клиента</h2><div class="card"><form id="client-reg-form"><div class="form-group" data-field="name"><label class="form-label">Имя <span class="req">*</span></label><input type="text" class="form-input" name="name" maxlength="60" required><div class="form-error">Введите имя</div></div><div class="form-group" data-field="phone"><label class="form-label">Телефон <span class="req">*</span></label><input type="tel" class="form-input" name="phone" required><div class="form-error">Некорректный номер</div></div><div class="form-group" data-field="password"><label class="form-label">Пароль <span class="req">*</span></label><input type="password" class="form-input" name="password" minlength="6" required><div class="form-hint">Минимум 6 символов</div><div class="form-error">Пароль минимум 6 символов</div></div><button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button></form><div class="divider"></div><div class="text-center"><div class="text-muted mb-2">Уже есть аккаунт?</div><button class="btn btn-ghost" onclick="Router.go('client-login')">Войти</button></div></div></div>`;
+  s.querySelector('form').addEventListener('submit', async (e)=>{
+    e.preventDefault();const form=e.target;const fd=new FormData(form);
+    let valid=true;
+    const check=(f,c)=>{const g=form.querySelector(`[data-field="${f}"]`);if(!c){g.classList.add('invalid');valid=false;}else g.classList.remove('invalid');};
+    check('name',fd.get('name').trim().length>=2);check('phone',Security.validatePhone(fd.get('phone')));check('password',fd.get('password').length>=6);
+    if(!valid){UI.toast('Заполните обязательные поля','error');return;}
+    try{await Auth.registerClient(fd.get('name'),fd.get('phone'),fd.get('password'));UI.toast('Регистрация успешна!','success');Router.go('order');}catch(err){UI.toast(err.message,'error');}
+  });
   return s;
 }
 
@@ -1001,9 +1051,4 @@ async function openMasterAdminModal(masterId){
     setInterval(()=>{if(Auth.isAuth()&&(Router.view==='master-dashboard'||Router.view==='admin-dashboard'||Router.view==='my-orders'))render();},20000);
   }catch(err){
     console.error(err);
-    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте подключение к Supabase.</p></div></div>`;
-  }
-})();
-</script>
-</body>
-</html>
+    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте подкл
