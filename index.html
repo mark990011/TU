@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -706,7 +706,7 @@ function renderHome(){
 function renderOrderForm(){
   const s = document.createElement('section'); s.className='section';
   const prefCat = sessionStorage.getItem('tochka_pref_category')||''; sessionStorage.removeItem('tochka_pref_category');
-  s.innerHTML = `<div class="container" style="max-width:640px"><h2 class="section-title">Оставить заявку</h2><p class="section-sub">Заполните форму — мы подберём мастера и свяжемся с вами</p><div class="card"><form id="order-form" novalidate><div class="form-group" data-field="category"><label class="form-label">Категория <span class="req">*</span></label><select class="form-select" name="category" required><option value="">Выберите категорию</option>${CATEGORIES.map(c=>`<option value="${c.id}" ${c.id===prefCat?'selected':''}>${c.icon} ${Security.escape(c.name)}</option>`).join('')}</select><div class="form-error">Выберите категорию</div></div><div class="form-group"><label class="form-label">Адрес</label><input type="text" class="form-input" name="address" maxlength="120"></div><div class="form-group" data-field="description"><label class="form-label">Описание <span class="req">*</span></label><textarea class="form-textarea" name="description" maxlength="1000" required></textarea><div class="form-hint">Минимум 10 символов</div><div class="form-error">Опишите подробнее</div></div><div class="form-group"><label class="form-label">Удобное время</label><input type="datetime-local" class="form-input" name="preferredTime"></div><div class="form-group"><label class="form-label">Фотографии</label><div id="photo-upload"></div></div><div class="form-group"><label class="form-label">Комментарий</label><textarea class="form-textarea" name="comment" maxlength="500"></textarea></div><button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Отправить заявку</button></form></div></div>`;
+  s.innerHTML = `<div class="container" style="max-width:640px"><h2 class="section-title">Оставить заявку</h2><p class="section-sub">Заполните форму — мы подберём мастера и свяжемся с вами</p><div class="card"><form id="order-form" novalidate><div class="form-group" data-field="category"><label class="form-label">Категория <span class="req">*</span></label><select class="form-select" name="category" required><option value="">Выберите категорию</option>${CATEGORIES.map(c=>`<option value="${c.id}" ${c.id===prefCat?'selected':''}>${c.icon} ${Security.escape(c.name)}</option>`).join('')}</select><div class="form-error">Выберите категорию</div></div><div class="form-group" data-field="name"><label class="form-label">Ваше имя <span class="req">*</span></label><input type="text" class="form-input" name="name" maxlength="60" required><div class="form-error">Введите имя</div></div><div class="form-group" data-field="phone"><label class="form-label">Телефон <span class="req">*</span></label><input type="tel" class="form-input" name="phone" placeholder="+992 XX XXX XX XX" required><div class="form-error">Некорректный номер</div></div><div class="form-group" data-field="district"><label class="form-label">Район <span class="req">*</span></label><select class="form-select" name="district" required><option value="">Выберите район</option>${DISTRICTS.map(d=>`<option value="${Security.escape(d)}">${Security.escape(d)}</option>`).join('')}</select><div class="form-error">Укажите район</div></div><div class="form-group"><label class="form-label">Адрес</label><input type="text" class="form-input" name="address" maxlength="120"></div><div class="form-group" data-field="description"><label class="form-label">Описание <span class="req">*</span></label><textarea class="form-textarea" name="description" maxlength="1000" required></textarea><div class="form-hint">Минимум 10 символов</div><div class="form-error">Опишите подробнее</div></div><div class="form-group"><label class="form-label">Удобное время</label><input type="datetime-local" class="form-input" name="preferredTime"></div><div class="form-group"><label class="form-label">Фотографии</label><div id="photo-upload"></div></div><div class="form-group"><label class="form-label">Комментарий</label><textarea class="form-textarea" name="comment" maxlength="500"></textarea></div><button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">Отправить заявку</button></form></div></div>`;
   const photoUpload = renderFileUpload(()=>{});
   s.querySelector('#photo-upload').appendChild(photoUpload);
   s.querySelector('#order-form').addEventListener('submit', async (e)=>{
@@ -720,9 +720,9 @@ function renderOrderForm(){
     btn.disabled = true; btn.innerHTML = '<span class="loading"></span> Отправка...';
     const data = {
       category:form.category.value, 
-      name:Auth.current.name, 
-      phone:Auth.current.phone||'', 
-      district:Auth.current.district||'',
+      name:form.name.value, 
+      phone:form.phone.value, 
+      district:form.district.value,
       address:form.address.value, 
       description:form.description.value, 
       preferredTime:form.preferredTime.value, 
@@ -731,7 +731,7 @@ function renderOrderForm(){
     };
     let valid = true;
     const check = (f,c)=>{const g=form.querySelector(`[data-field="${f}"]`); if(!c){g.classList.add('invalid');valid=false;}else g.classList.remove('invalid');};
-    check('category',!!data.category); check('description',data.description&&data.description.trim().length>=10);
+    check('category',!!data.category); check('name',data.name&&data.name.trim().length>=2); check('phone',Security.validatePhone(data.phone)); check('district',!!data.district); check('description',data.description&&data.description.trim().length>=10);
     if(!valid){btn.disabled=false;btn.textContent='Отправить заявку';UI.toast('Заполните обязательные поля','error');return;}
     try{
       const order = await Orders.create(data);
@@ -1044,6 +1044,22 @@ async function openMasterAdminModal(masterId){
   modal.querySelector('#reapprove-btn')?.addEventListener('click',async()=>{await Masters.adminUpdateStatus(masterId,'approved');UI.toast('Одобрён','success');UI.closeModal();render();});
 }
 
+async function openMasterAdminModal(masterId){
+  const m = await Masters.getById(masterId);
+  if(!m){UI.toast('Не найден','error');return;}
+  const reviews = await Reviews.forMaster(masterId);
+  const orders = (await Orders.getAll()).filter(o=>o.assigned_master_id===masterId);
+  const html = `<div class="modal-head"><h3>Мастер: ${Security.escape(m.name)}</h3><button class="modal-close" onclick="UI.closeModal()">×</button></div><div class="modal-body"><div class="info-row"><span class="info-label">Телефон</span><span class="info-value">${Security.escape(m.phone)}</span></div><div class="info-row"><span class="info-label">Статус</span><span class="info-value">${UI.masterStatusBadge(m.status)}</span></div><div class="info-row"><span class="info-label">Категории</span><span class="info-value">${m.categories.map(c=>UI.categoryName(c)).join(', ')}</span></div><div class="info-row"><span class="info-label">Районы</span><span class="info-value">${m.districts.map(Security.escape).join(', ')}</span></div><div class="info-row"><span class="info-label">Опыт</span><span class="info-value">${Security.escape(m.experience||'—')}</span></div><div class="info-row"><span class="info-label">Цена от</span><span class="info-value">${UI.formatMoney(m.price_from)}</span></div><div class="info-row"><span class="info-label">Рейтинг</span><span class="info-value">${m.rating?'★ '+Number(m.rating).toFixed(1)+' ('+m.reviews_count+')':'—'}</span></div><div class="info-row"><span class="info-label">Выполнено</span><span class="info-value">${m.completed_orders||0}</span></div><div class="info-row"><span class="info-label">Регистрация</span><span class="info-value">${UI.formatDate(m.created_at)}</span></div>${m.description?`<div class="divider"></div><div class="info-label mb-2">Описание</div><div class="desc-block" style="background:var(--light);padding:12px;border-radius:var(--radius-sm);font-size:14px;white-space:pre-wrap"></div>`:''}${reviews.length?`<div class="divider"></div><div class="info-label mb-2">Отзывы (${reviews.length})</div>${reviews.slice(0,5).map(r=>`<div class="review"><div class="review-head"><span class="review-author">${Security.escape(r.client_name)}</span><span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div>${r.text?`<div class="review-text">${Security.escape(r.text)}</div>`:''}</div>`).join('')}`:''}${orders.length?`<div class="divider"></div><div class="info-label mb-2">Заказы (${orders.length})</div><div class="orders-list">${orders.slice(0,10).map(o=>`<div class="order-item" data-id="${Security.escape(o.id)}"><div class="order-head"><span class="order-id">${Security.escape(o.id)}</span>${UI.statusBadge(o.status)}</div><div class="order-meta">${UI.categoryName(o.category)} · ${UI.formatDate(o.created_at)}</div></div>`).join('')}</div>`:''}<div class="divider"></div><div class="btn-group">${m.status==='pending'?`<button class="btn btn-success" id="approve-btn">Одобрить</button><button class="btn btn-danger" id="reject-btn">Отклонить</button>`:''}${m.status==='approved'?`<button class="btn btn-warning" id="block-btn">Заблокировать</button>`:''}${m.status==='blocked'?`<button class="btn btn-success" id="unblock-btn">Разблокировать</button>`:''}${m.status==='rejected'?`<button class="btn btn-success" id="reapprove-btn">Одобрить</button>`:''}</div></div>`;
+  const modal = UI.openModal(html);
+  if(m.description){const d=modal.querySelector('.desc-block');if(d)d.textContent=m.description;}
+  modal.querySelectorAll('.order-item').forEach(el=>{el.onclick=()=>{UI.closeModal();openOrderModal(el.dataset.id,'admin');};});
+  modal.querySelector('#approve-btn')?.addEventListener('click',async()=>{await Masters.adminUpdateStatus(masterId,'approved');UI.toast('Одобрён','success');UI.closeModal();render();});
+  modal.querySelector('#reject-btn')?.addEventListener('click',async()=>{if(!confirm('Отклонить?'))return;await Masters.adminUpdateStatus(masterId,'rejected');UI.toast('Отклонён','info');UI.closeModal();render();});
+  modal.querySelector('#block-btn')?.addEventListener('click',async()=>{if(!confirm('Заблокировать?'))return;await Masters.adminUpdateStatus(masterId,'blocked');UI.toast('Заблокирован','info');UI.closeModal();render();});
+  modal.querySelector('#unblock-btn')?.addEventListener('click',async()=>{await Masters.adminUpdateStatus(masterId,'approved');UI.toast('Разблокирован','success');UI.closeModal();render();});
+  modal.querySelector('#reapprove-btn')?.addEventListener('click',async()=>{await Masters.adminUpdateStatus(masterId,'approved');UI.toast('Одобрён','success');UI.closeModal();render();});
+}
+
 (async function init(){
   try{
     await Auth.init();
@@ -1051,4 +1067,9 @@ async function openMasterAdminModal(masterId){
     setInterval(()=>{if(Auth.isAuth()&&(Router.view==='master-dashboard'||Router.view==='admin-dashboard'||Router.view==='my-orders'))render();},20000);
   }catch(err){
     console.error(err);
-    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте подкл
+    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте подключение к Supabase.</p></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
