@@ -185,6 +185,7 @@ const Supabase = {
   select(table, query='?select=*'){ return this.request(table, 'GET', query); },
   insert(table, data){ return this.request(table, 'POST', '', data); },
   update(table, id, data){ return this.request(table, 'PATCH', `?id=eq.${encodeURIComponent(id)}`, data); },
+  updateWhere(table, filter, data){ return this.request(table, 'PATCH', `?${filter}`, data); },
   del(table, id){ return this.request(table, 'DELETE', `?id=eq.${encodeURIComponent(id)}`); }
 };
 
@@ -364,7 +365,11 @@ const Orders = {
   async _nextNumber(){
     const meta = await Supabase.select('meta', `?key=eq.order_counter&select=value`);
     const n = ((meta && meta[0] ? meta[0].value : 1000)) + 1;
-    await Supabase.update('meta', 'order_counter', {value:n});
+    if(meta && meta.length){
+      await Supabase.updateWhere('meta', 'key=eq.order_counter', {value:n});
+    } else {
+      await Supabase.insert('meta', {key:'order_counter', value:n});
+    }
     return n;
   },
   async create(data){
@@ -383,7 +388,7 @@ const Orders = {
       preferred_time: data.preferredTime||'',
       comment: Security.sanitize(data.comment||''),
       photos: data.photos||[],
-      status:'new', assigned_master_id:null,
+      status:'new', assigned_master_id:null, offers:[],
       final_price:0, materials_price:0, commission:0,
       history:[{action:'Заявка создана', status:'new', by:'client', at:Date.now()}],
       admin_notes:[]
