@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Точка услуг — Все услуги в одном месте · Худжанд</title>
+<title>Точка услуг — Худжанд</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--primary:#2563eb;--primary-dark:#1e40af;--primary-light:#dbeafe;--secondary:#10b981;--danger:#ef4444;--warning:#f59e0b;--dark:#1f2937;--gray:#6b7280;--gray-light:#9ca3af;--light:#f9fafb;--border:#e5e7eb;--white:#fff;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);--radius:.75rem;--radius-sm:.5rem;--radius-lg:1rem}
@@ -18,7 +18,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-s
 .nav-link:hover{background:var(--light)}
 .nav-link.active{background:var(--primary);color:var(--white)}
 .nav-link.danger{color:var(--danger)}
-.hero{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:48px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:48px 0 56px;text-align:center}
 .hero h1{font-size:2rem;margin-bottom:12px;font-weight:800;line-height:1.2}
 .hero p{font-size:1.05rem;opacity:.95;margin-bottom:24px;max-width:640px;margin-left:auto;margin-right:auto}
 .section{padding:32px 0}
@@ -119,7 +119,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-s
 .review-text{font-size:13px;line-height:1.5}
 .stars-input{display:flex;gap:4px;font-size:24px;cursor:pointer;direction:rtl;justify-content:flex-end}
 .stars-input span{color:var(--border);transition:color .15s;direction:ltr}
-.stars-input span.active,.stars-input span:hover,.stars-input span:hover~span{color:var(--warning)}
+.stars-input span.active{color:var(--warning)}
 .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;gap:8px;flex-wrap:wrap}
 .info-row:last-child{border-bottom:none}
 .info-label{color:var(--gray);font-weight:500}
@@ -156,11 +156,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-s
 <div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lightbox-img" alt=""></div>
 
 <script>
-/* ============ SUPABASE CONFIG ============ */
 const SUPABASE_URL = 'https://hhacnjsittgwdvquvbdh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_I2DrXjluwfYkaHIVYyKH_A_ffXZaZGv';
 
-/* ============ SUPABASE REST CLIENT ============ */
 const Supabase = {
   async request(table, method, query='', body=null){
     const url = `${SUPABASE_URL}/rest/v1/${table}${query}`;
@@ -189,7 +187,6 @@ const Supabase = {
   del(table, id){ return this.request(table, 'DELETE', `?id=eq.${encodeURIComponent(id)}`); }
 };
 
-/* ============ SECURITY ============ */
 const Security = {
   escape(str){
     if(str==null) return '';
@@ -217,7 +214,6 @@ const Security = {
   }
 };
 
-/* ============ CONSTANTS ============ */
 const CATEGORIES = [
   {id:'plumbing',name:'Сантехника',icon:'🔧'},
   {id:'electric',name:'Электрика',icon:'⚡'},
@@ -250,12 +246,11 @@ const MASTER_STATUSES = {
 };
 const DISTRICTS = ['Центр','Сомониён','Шотман','Панжшанбе','Гулистон','Кайраккум','Химчалласи','Истиклол','Навруз','Бустон','Дехконбозор','Широқча','Бешкапа','Бахористон'];
 
-/* ============ AUTH ============ */
 const Auth = {
   sessionKey: 'tochka_session_v1',
   current: null,
   async init(){
-    const raw = sessionStorage.getItem(this.sessionKey);
+    const raw = localStorage.getItem(this.sessionKey);
     if(raw){
       try{
         const s = JSON.parse(raw);
@@ -263,9 +258,9 @@ const Auth = {
         if(users && users.length){
           this.current = {id:users[0].id, role:users[0].role, name:users[0].name};
         } else {
-          sessionStorage.removeItem(this.sessionKey);
+          localStorage.removeItem(this.sessionKey);
         }
-      }catch(e){ sessionStorage.removeItem(this.sessionKey); }
+      }catch(e){ localStorage.removeItem(this.sessionKey); }
     }
   },
   async registerClient(name, phone){
@@ -275,7 +270,7 @@ const Auth = {
     const id = 'cl_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
     await Supabase.insert('users', {id, role:'client', name, phone, password_hash:''});
     this.current = {id, role:'client', name};
-    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
     return {id};
   },
   async loginMaster(phone, password){
@@ -285,7 +280,7 @@ const Auth = {
     const hash = await Security.hashPassword(password);
     if(users[0].password_hash !== hash) throw new Error('Неверный пароль');
     this.current = {id:users[0].id, role:'master', name:users[0].name};
-    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
     return users[0];
   },
   async registerMaster(data){
@@ -309,7 +304,7 @@ const Auth = {
       await Notifications.create({userId:a.id, type:'new_master', title:'Новый мастер', message:`Мастер ${safeName} ожидает проверки`, link:{type:'master', id:masterId}});
     }
     this.current = {id:userId, role:'master', name:safeName};
-    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
     return {userId, masterId};
   },
   async loginAdmin(username, password){
@@ -320,10 +315,10 @@ const Auth = {
     const hash = await Security.hashPassword(password);
     if(user.password_hash !== hash) throw new Error('Неверный пароль');
     this.current = {id:user.id, role:'admin', name:user.name};
-    sessionStorage.setItem(this.sessionKey, JSON.stringify(this.current));
+    localStorage.setItem(this.sessionKey, JSON.stringify(this.current));
     return user;
   },
-  logout(){ this.current = null; sessionStorage.removeItem(this.sessionKey); },
+  logout(){ this.current = null; localStorage.removeItem(this.sessionKey); },
   isAuth(){ return !!this.current; },
   isRole(r){ return this.current && this.current.role === r; },
   isAdmin(){ return this.isRole('admin'); },
@@ -331,7 +326,6 @@ const Auth = {
   isClient(){ return this.isRole('client'); }
 };
 
-/* ============ NOTIFICATIONS ============ */
 const Notifications = {
   async create(data){
     const id = 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
@@ -355,11 +349,10 @@ const Notifications = {
   }
 };
 
-/* ============ ORDERS ============ */
 const Orders = {
   _clientSessionKey(){
-    let k = sessionStorage.getItem('tochka_client_key');
-    if(!k){ k = 'ck_' + Math.random().toString(36).slice(2,12); sessionStorage.setItem('tochka_client_key', k); }
+    let k = localStorage.getItem('tochka_client_key');
+    if(!k){ k = 'ck_' + Math.random().toString(36).slice(2,12); localStorage.setItem('tochka_client_key', k); }
     return k;
   },
   async _nextNumber(){
@@ -414,7 +407,10 @@ const Orders = {
     }
   },
   async getAll(){ return await Supabase.select('orders', `?order=created_at.desc&select=*`) || []; },
-  async getById(id){ return (await Supabase.select('orders', `?id=eq.${encodeURIComponent(id)}&select=*`))[0] || null; },
+  async getById(id){ 
+    const all = await Supabase.select('orders', `?id=eq.${encodeURIComponent(id)}&select=*`);
+    return (all && all.length) ? all[0] : null; 
+  },
   async getForCurrent(){
     if(Auth.isAdmin()) return this.getAll();
     if(Auth.isMaster()){
@@ -438,7 +434,6 @@ const Orders = {
   maskForMaster(order, master){
     if(Auth.isAdmin()) return order;
     const isAssigned = order.assigned_master_id === master.id;
-    const offers = order.offers || [];
     if(isAssigned) return {...order, contactsRevealed:true};
     return {...order, client_name:'Клиент', client_phone:'••• •• ••••', address: order.district + ' (точный адрес после назначения)', contactsRevealed:false};
   },
@@ -532,13 +527,16 @@ const Orders = {
   }
 };
 
-/* ============ MASTERS ============ */
 const Masters = {
   async getAll(){ return await Supabase.select('masters', `?order=created_at.desc&select=*`) || []; },
-  async getById(id){ return (await Supabase.select('masters', `?id=eq.${encodeURIComponent(id)}&select=*`))[0] || null; },
+  async getById(id){ 
+    const all = await Supabase.select('masters', `?id=eq.${encodeURIComponent(id)}&select=*`);
+    return (all && all.length) ? all[0] : null; 
+  },
   async getForCurrentUser(){
     if(!Auth.isMaster()) return null;
-    return (await Supabase.select('masters', `?user_id=eq.${encodeURIComponent(Auth.current.id)}&select=*`))[0] || null;
+    const all = await Supabase.select('masters', `?user_id=eq.${encodeURIComponent(Auth.current.id)}&select=*`);
+    return (all && all.length) ? all[0] : null;
   },
   async updateProfile(data){
     if(!Auth.isMaster()) throw new Error('Только мастер');
@@ -564,7 +562,6 @@ const Masters = {
   }
 };
 
-/* ============ REVIEWS ============ */
 const Reviews = {
   async create(orderId, rating, text){
     if(!Auth.isClient()) throw new Error('Только клиент');
@@ -585,7 +582,6 @@ const Reviews = {
   async forMaster(masterId){ return await Supabase.select('reviews', `?master_id=eq.${encodeURIComponent(masterId)}&order=created_at.desc&select=*`) || []; }
 };
 
-/* ============ UI ============ */
 const UI = {
   toast(msg, type='info', title=''){
     const icons = {success:'✓', error:'✕', info:'ℹ'};
@@ -1005,7 +1001,7 @@ async function openMasterAdminModal(masterId){
     setInterval(()=>{if(Auth.isAuth()&&(Router.view==='master-dashboard'||Router.view==='admin-dashboard'||Router.view==='my-orders'))render();},20000);
   }catch(err){
     console.error(err);
-    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте, что таблицы созданы в Supabase.</p></div></div>`;
+    document.getElementById('app').innerHTML = `<div class="container section"><div class="card"><h3>Ошибка запуска</h3><p>${Security.escape(err.message)}</p><p class="text-muted">Проверьте подключение к Supabase.</p></div></div>`;
   }
 })();
 </script>
