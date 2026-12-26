@@ -194,7 +194,7 @@ const DISTRICTS = ['Центр','Сомониён','Шотман','Панжша�
 
 const Auth = {
   current: null,
-  synthEmail(phone){ return phone.replace(/\D/g,'') + '@tochka-users.tj'; },
+  synthEmail(phone){ return 'u' + phone.replace(/\D/g,'') + '@tochkauslug.com'; },
   async init(){
     const { data } = await sb.auth.getSession();
     if(data.session) await this._loadProfile();
