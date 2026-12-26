@@ -224,6 +224,7 @@ const Auth = {
     const { error: rpc } = await sb.rpc('register_client', { p_name: name, p_phone: phone });
     if(rpc){ await sb.auth.signOut(); throw new Error(this._mapRpcError(rpc.message)); }
     await this._loadProfile();
+    if(this.current) render();
   },
   async loginClient(phone, password){
     const { error } = await sb.auth.signInWithPassword({ email: this.synthEmail(phone), password });
@@ -249,6 +250,7 @@ const Auth = {
     });
     if(rpc){ await sb.auth.signOut(); throw new Error(this._mapRpcError(rpc.message)); }
     await this._loadProfile();
+    if(this.current) render();
   },
   async loginMaster(phone, password){
     const { error } = await sb.auth.signInWithPassword({ email: this.synthEmail(phone), password });
@@ -341,7 +343,7 @@ function renderHeader(){
   if(Auth.isAdmin()){ nav.innerHTML=`<span class="nav-link active" onclick="Router.go('admin-dashboard')">Админ-панель</span><span class="nav-link" onclick="Router.go('home')">На сайт</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
   else if(Auth.isMaster()){ nav.innerHTML=`<span class="nav-link active" onclick="Router.go('master-dashboard')">Кабинет</span><span class="nav-link" onclick="Router.go('home')">На сайт</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
   else if(Auth.isClient()){ nav.innerHTML=`<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
-  else { nav.innerHTML=`<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span><span class="nav-link ${Router.view==='client-login'?'active':''}" onclick="Router.go('client-login')">Вход</span><span class="nav-link ${Router.view==='client-register'?'active':''}" onclick="Router.go('client-register')">Регистрация</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span>`; }
+  else { nav.innerHTML=`<span class="nav-link ${Router.view==='home'?'active':''}" onclick="Router.go('home')">Главная</span><span class="nav-link ${Router.view==='order'?'active':''}" onclick="Router.go('order')">Оставить заявку</span><span class="nav-link ${Router.view==='my-orders'?'active':''}" onclick="Router.go('my-orders')">Мои заявки</span><span class="nav-link ${Router.view==='client-login'?'active':''}" onclick="Router.go('client-login')">Вход</span><span class="nav-link ${Router.view==='client-register'?'active':''}" onclick="Router.go('client-register')">Регистрация</span><span class="nav-link ${Router.view==='master-login'?'active':''}" onclick="Router.go('master-login')">Мастерам</span><span class="nav-link ${Router.view==='admin-login'?'active':''}" onclick="Router.go('admin-login')">Админ</span><span class="nav-link danger" onclick="doLogout()">Выйти</span>`; }
   return h;
 }
 async function doLogout(){ await Auth.logout(); UI.toast('Вы вышли из системы','info'); Router.go('home'); }
