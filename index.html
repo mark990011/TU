@@ -119,7 +119,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-s
 .review-text{font-size:13px;line-height:1.5}
 .stars-input{display:flex;gap:4px;font-size:24px;cursor:pointer;direction:rtl;justify-content:flex-end}
 .stars-input span{color:var(--border);transition:color .15s;direction:ltr}
-.stars-input span.active{color:var(--warning)}
+.stars-input span{cursor:pointer}
+.stars-input span.active,.stars-input span:hover,.stars-input span:hover~span{color:var(--warning)}
 .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;gap:8px;flex-wrap:wrap}
 .info-row:last-child{border-bottom:none}
 .info-label{color:var(--gray);font-weight:500}
@@ -524,9 +525,10 @@ const Orders = {
     if(!Auth.isAdmin()) throw new Error('Только админ');
     const order = await this.getById(orderId);
     if(!order.final_price) throw new Error('Сначала укажите стоимость работы');
+    const commission = Math.max(10, Math.round(order.final_price * 0.10));
     const history = order.history || [];
     history.push({action:'Заказ завершён', status:'done', by:'admin', at:Date.now()});
-    await Supabase.update('orders', orderId, {status:'done', history, updated_at:new Date().toISOString()});
+    await Supabase.update('orders', orderId, {status:'done', commission, history, updated_at:new Date().toISOString()});
     if(order.assigned_master_id){
       const m = await Masters.getById(order.assigned_master_id);
       if(m) await Supabase.update('masters', m.id, {completed_orders:(m.completed_orders||0)+1, updated_at:new Date().toISOString()});
@@ -851,8 +853,8 @@ async function openOrderModal(orderId, mode){
     if(saveBtn) saveBtn.onclick = async ()=>{try{const ns=modal.querySelector('#status-select').value;if(ns!==order.status) await Orders.adminUpdateStatus(orderId,ns);const ms=modal.querySelector('#master-select');if(ms&&ms.value&&ms.value!==order.assigned_master_id) await Orders.adminAssign(orderId,ms.value);const fp=modal.querySelector('#final-price');const mp=modal.querySelector('#materials-price');if(fp&&mp) await Orders.adminSetFinalPrice(orderId,fp.value,mp.value);UI.toast('Сохранено','success');UI.closeModal();render();}catch(err){UI.toast(err.message,'error');}};
     const completeBtn = modal.querySelector('#complete-btn');
     if(completeBtn) completeBtn.onclick = async ()=>{if(!confirm('Завершить заказ?'))return;try{const fp=modal.querySelector('#final-price');const mp=modal.querySelector('#materials-price');if(fp&&mp) await Orders.adminSetFinalPrice(orderId,fp.value,mp.value);await Orders.adminComplete(orderId);UI.toast('Заказ завершён','success');UI.closeModal();render();}catch(err){UI.toast(err.message,'error');}};
-    const noteBtn = modal.querySelector('#add-note-btn');
-    if(noteBtn) noteBtn.onclick = async ()=>{const input=modal.querySelector('#admin-note');if(!input.value.trim())return;try{await Orders.adminAddNote(orderId,input.value);UI.toast('Заметка добавлена','success');UI.closeModal();openOrderModal(orderId,'admin');}catch(err){UI.toast(err.message,'error');}};
+    const saveBtn = modal.querySelector('#save-admin-btn');
+    if(saveBtn) saveBtn.onclick = async ()=>{try{const ns=modal.querySelector('#status-select').value;if(ns!==order.status) await Orders.adminUpdateStatus(orderId,ns);const ms=modal.querySelector('#master-select');if(ms&&ms.value&&ms.value!==order.assigned_master_id) await Orders.adminAssign(orderId,ms.value);const fp=modal.querySelector('#final-price');const mp=modal.querySelector('#materials-price');if(fp&&mp) await Orders.adminSetFinalPrice(orderId,fp.value,mp.value);if(ns==='done'){const fp2=modal.querySelector('#final-price');const mp2=modal.querySelector('#materials-price');if(fp2&&mp2) await Orders.adminSetFinalPrice(orderId,fp2.value,mp2.value);await Orders.adminComplete(orderId);}UI.toast('Сохранено','success');UI.closeModal();render();}catch(err){UI.toast(err.message,'error');}};
     const fpInput = modal.querySelector('#final-price');
     const commPrev = modal.querySelector('#commission-preview');
     if(fpInput&&commPrev) fpInput.addEventListener('input',()=>{const v=Number(fpInput.value)||0;commPrev.textContent=UI.formatMoney(Math.max(10,Math.round(v*0.10)));});
