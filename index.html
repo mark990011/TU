@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0b57ff" />
 <meta name="description" content="Точка услуг — Худжанд: бытовые услуги от проверенных мастеров" />
 <title>Точка услуг · Хуҷанд</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="https://placehold.co/180x180/0b57ff/ffffff/png?text=NX" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Нуқтаи хизмат" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/400.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/600.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/700.css" />
@@ -3223,6 +3230,38 @@ async function boot(){
 boot().catch(e=>{ console.error(e);
   $("#root").innerHTML='<div class="app-body"><div class="notice err">'+ic("alert")+
   '<div>'+esc(t("e_server"))+'<br><small>'+esc(String(e&&e.message||e))+'</small></div></div></div>'; });
+/* PWA: установка на главный экран + офлайн-кэш */
+(function(){
+  let deferred=null;
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  function showBtn(){
+    if(isStandalone||sessionStorage.getItem("tu_install_hidden"))return;
+    if(document.getElementById("tu-install"))return;
+    const b=document.createElement("button");
+    b.id="tu-install";
+    b.innerHTML="📲 "+(State.lang==="ru"?"Установить приложение":"Насб кардан");
+    b.style.cssText="position:fixed;left:12px;bottom:calc(var(--nav-h) + var(--safe-b) + 80px);z-index:66;border:0;background:#0a1a35;color:#fff;padding:10px 14px;border-radius:20px;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(6,25,70,.35);cursor:pointer";
+    b.onclick=async()=>{
+      if(deferred){ deferred.prompt(); const r=await deferred.userChoice;
+        if(r.outcome==="accepted"){ sessionStorage.setItem("tu_install_hidden","1"); b.remove(); }
+        deferred=null; return; }
+      openModal(modalHead(State.lang==="ru"?"Установка на телефон":"Насб ба телефон")+
+        '<div class="desc small">'+esc(State.lang==="ru"
+        ?"Android (Chrome): меню ⋮ → «Установить приложение» / «Добавить на главный экран».\niPhone (Safari): кнопка «Поделиться» → «На экран „Домой”»."
+        :"Android (Chrome): меню ⋮ → «Насб кардан» / «Илова ба экрани асосӣ».\niPhone (Safari): тугмаи «Мубодила» → «Ба экрани „Хона”».")+
+        '</div><button class="btn ghost mt12" data-act="close-modal">'+esc(State.lang==="ru"?"Закрыть":"Пӯшидан")+'</button>');
+    };
+    document.body.appendChild(b);
+  }
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; showBtn(); });
+  window.addEventListener("appinstalled",()=>{ sessionStorage.setItem("tu_install_hidden","1");
+    const b=document.getElementById("tu-install"); if(b)b.remove(); });
+  if(isIOS) setTimeout(showBtn,2500);
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW:",e)); });
+  }
+})();
 </script>
 </body>
 </html>
