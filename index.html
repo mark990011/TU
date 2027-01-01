@@ -3288,6 +3288,45 @@ boot().catch(e=>{ console.error(e);
   window.addEventListener('hashchange',kill);
   kill();
 })();
+/* v1.2.6: карточка Telegram-уведомлений в кабинете мастера */
+(function(){
+  const BOT="tochka_uslug_master_bot";
+  async function refresh(){
+    const st=document.getElementById("tg-status"), btn=document.getElementById("tg-btn");
+    if(!st) return;
+    const res=await Api.rpc("tg_status",{});
+    if(res.ok&&res.data&&res.data.linked){ st.textContent="✅ Подключено / Пайваст аст"; if(btn)btn.style.display="none"; }
+    else { st.textContent="Не подключено / Пайваст нест"; if(btn)btn.style.display=""; }
+  }
+  async function connect(){
+    const res=await Api.rpc("tg_make_link",{});
+    if(!res.ok){ toast(t(res.error)||res.error,"err"); return; }
+    if(res.data.linked){ await refresh(); return; }
+    const url="https://t.me/"+BOT+"?start="+res.data.code;
+    try{ await navigator.clipboard.writeText(url); }catch(e){}
+    window.open(url,"_blank");
+    toast(State.lang==="ru"?"В Telegram нажмите START / ПУСК":"Дар Telegram тугмаи START / ПУСК-ро пахш кунед","info");
+    setTimeout(refresh,5000);
+  }
+  function ensure(){
+    if(!State.session||State.session.user.role!=="master")return;
+    if(location.hash.indexOf("/app/master/home")===-1)return;
+    const body=document.querySelector(".app-body"); if(!body)return;
+    if(document.getElementById("tg-card"))return;
+    const card=document.createElement("div");
+    card.className="card"; card.id="tg-card";
+    card.innerHTML='<div class="card-h"><div class="t">🔔 Заявки в Telegram / Аризаҳо дар Telegram</div></div>'+
+      '<div class="small muted" id="tg-status">…</div>'+
+      '<button class="btn soft mt8" id="tg-btn">Подключить Telegram / Пайваст кардан</button>'+
+      '<div class="hint">Новые заявки будут приходить в Telegram со звуком, даже если сайт закрыт. / Аризаҳои нав бо овоз меоянд, ҳатто агар сайт пӯшида бошад.</div>';
+    body.insertBefore(card, body.firstChild);
+    document.getElementById("tg-btn").onclick=connect;
+    refresh();
+  }
+  new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener("hashchange",ensure);
+  ensure();
+})();
 </script>
 </body>
 </html>
