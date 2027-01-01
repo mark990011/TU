@@ -3262,6 +3262,18 @@ boot().catch(e=>{ console.error(e);
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW:",e)); });
   }
 })();
+  /* v1.2.3: служебный раздел (QA) скрыт из всех меню и закрыт по прямой ссылке */
+(function(){
+  function strip(){
+    document.querySelectorAll('[data-go*="/qa"],a[href*="/qa"]').forEach(function(el){ el.remove(); });
+  }
+  function guard(){
+    if (location.hash.indexOf("/qa") !== -1) { location.hash = "/"; }
+  }
+  new MutationObserver(strip).observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener("hashchange", guard);
+  strip(); guard();
+})();
 </script>
 </body>
 </html>
