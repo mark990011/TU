@@ -3288,96 +3288,136 @@ boot().catch(e=>{ console.error(e);
   window.addEventListener('hashchange',kill);
   kill();
 })();
-/* v1.2.6: карточка Telegram-уведомлений в кабинете мастера */
+/* v1.2.8: единая карточка Telegram — язык по переключателю сайта (RU/TJ) */
 (function(){
-  const BOT="Tochka_uslug_bot";
-  async function refresh(){
-    const st=document.getElementById("tg-status"), btn=document.getElementById("tg-btn");
-    if(!st) return;
-    const res=await Api.rpc("tg_status",{});
-    if(res.ok&&res.data&&res.data.linked){ st.textContent="✅ Подключено"; if(btn)btn.style.display="none"; }
-    else { st.textContent="Не подключено"; if(btn)btn.style.display=""; }
+  var BOT="Tochka_uslug_bot";
+  var TXT={
+    ru:{
+      title:"🔔 Заявки в Telegram",
+      on:"✅ Подключено — заявки приходят со звуком",
+      off:"Не подключено",
+      checking:"Проверяем…",
+      connect:"Подключить Telegram",
+      wait:"Секунду…",
+      check:"Проверить подключение",
+      code:"Ваш код:",
+      send:"Отправьте боту: /start КОД",
+      open:"Открыть Telegram",
+      openBot:"Открыть бот",
+      copied:"Код скопирован",
+      hint:"Новые заявки будут приходить в Telegram со звуком, даже если сайт закрыт.",
+      toast:"Нажмите START в Telegram. Если чат открылся пустым — скопируйте код и отправьте боту: /start КОД"
+    },
+    tj:{
+      title:"🔔 Аризаҳо дар Telegram",
+      on:"✅ Пайваст аст — аризаҳо бо овоз меоянд",
+      off:"Пайваст нест",
+      checking:"Тафтиш…",
+      connect:"Пайваст кардани Telegram",
+      wait:"Як лаҳза…",
+      check:"Тафтиши пайвастшавӣ",
+      code:"Рамзи шумо:",
+      send:"Ба бот фиристед: /start РАМЗ",
+      open:"Кушодани Telegram",
+      openBot:"Кушодани бот",
+      copied:"Рамз нусха шуд",
+      hint:"Аризаҳои нав бо овоз ба Telegram меоянд, ҳатто агар сайт пӯшида бошад.",
+      toast:"Дар Telegram START-ро пахш кунед. Агар чат холӣ кушода шавад — рамзро нусха кунед ва ба бот фиристед: /start РАМЗ"
+    }
+  };
+  var linked=null, busy=false;
+  function lang(){ return (typeof State!=="undefined"&&State.lang==="ru")?"ru":"tj"; }
+  function T(){ return TXT[lang()]; }
+  function el(id){ return document.getElementById(id); }
+  function paint(){
+    var c=el("tg-card3"); if(!c) return;
+    var x=T(); c.dataset.lang=lang();
+    el("tg3-title").textContent=x.title;
+    el("tg3-hint").textContent=x.hint;
+    el("tg3-codelabel").textContent=x.code;
+    el("tg3-sendhint").textContent=x.send;
+    el("tg3-open").textContent=x.open;
+    el("tg3-check").textContent=x.check;
+    var b=el("tg3-btn"); if(b&&!busy)b.textContent=x.connect;
+    var st=el("tg3-status");
+    if(linked===true){
+      st.textContent=x.on;
+      b.style.display="none"; el("tg3-check").style.display="none";
+      el("tg3-codewrap").style.display="none";
+      var bl=el("tg3-botlink"); bl.style.display=""; bl.textContent="💬 "+x.openBot;
+    }else if(linked===false){
+      st.textContent=x.off;
+      b.style.display=""; el("tg3-check").style.display="";
+      el("tg3-botlink").style.display="none";
+    }else{ st.textContent=x.checking; }
   }
-  async function connect(){
-    const res=await Api.rpc("tg_make_link",{});
-    if(!res.ok){ toast(t(res.error)||res.error,"err"); return; }
-    if(res.data.linked){ await refresh(); return; }
-    const url="https://t.me/"+BOT+"?start="+res.data.code;
-    try{ await navigator.clipboard.writeText(url); }catch(e){}
-    window.open(url,"_blank");
-    toast("В Telegram нажмите START", "info");
-    setTimeout(refresh,5000);
+  async function status(){
+    var res=await Api.rpc("tg_status",{});
+    if(res.ok&&res.data){ linked=!!res.data.linked; paint(); }
+  }
+  async function go(){
+    if(busy)return; busy=true;
+    var b=el("tg3-btn"); if(b){b.disabled=true;b.textContent=T().wait;}
+    var res=await Api.rpc("tg_make_link",{});
+    busy=false; if(b){b.disabled=false;b.textContent=T().connect;}
+    if(!res.ok){ toast((typeof t==="function"&&t(res.error))||res.error,"err"); return; }
+    if(res.data.linked){ linked=true; paint(); return; }
+    var code=res.data.code, url="https://t.me/"+BOT+"?start="+code;
+    el("tg3-code").value=code;
+    el("tg3-open").setAttribute("href",url);
+    el("tg3-codewrap").style.display="";
+    try{ await navigator.clipboard.writeText(code); }catch(e){}
+    try{ window.open(url,"_blank"); }catch(e){}
+    toast(T().toast,"info");
+    setTimeout(status,5000); setTimeout(status,12000); setTimeout(status,25000);
+  }
+  function copyCode(){
+    var i=el("tg3-code"); if(!i||!i.value)return;
+    try{ i.select(); i.setSelectionRange(0,99); }catch(e){}
+    var done=false;
+    try{ navigator.clipboard.writeText(i.value); done=true; }catch(e){}
+    if(!done){ try{ document.execCommand("copy"); }catch(e){} }
+    toast(T().copied,"info");
   }
   function ensure(){
-    if(!State.session||State.session.user.role!=="master")return;
+    if(typeof State==="undefined"||!State.session||State.session.user.role!=="master")return;
     if(location.hash.indexOf("/app/master/home")===-1)return;
-    const body=document.querySelector(".app-body"); if(!body)return;
-    if(document.getElementById("tg-card"))return;
-    const card=document.createElement("div");
-    card.className="card"; card.id="tg-card";
-    card.innerHTML='<div class="card-h"><div class="t">🔔 Заявки в Telegram</div></div>'+
-      '<div class="small muted" id="tg-status">…</div>'+
-      '<button class="btn soft mt8" id="tg-btn">Подключить Telegram</button>'+
-      '<div class="hint">Новые заявки будут приходить в Telegram со звуком, даже если сайт закрыт.</div>';
-    body.insertBefore(card, body.firstChild);
-    document.getElementById("tg-btn").onclick=connect;
-    refresh();
+    var body=document.querySelector(".app-body"); if(!body)return;
+    var o1=el("tg-card"), o2=el("tg-card2");
+    if(o1)o1.style.display="none";
+    if(o2)o2.style.display="none";
+    var c=el("tg-card3");
+    if(c){ if(c.dataset.lang!==lang()) paint(); return; }
+    linked=null;
+    c=document.createElement("div");
+    c.className="card"; c.id="tg-card3";
+    c.innerHTML='<div class="card-h"><div class="t" id="tg3-title"></div></div>'+
+      '<div class="small muted" id="tg3-status"></div>'+
+      '<div id="tg3-codewrap" style="display:none" class="mt8">'+
+        '<div class="small muted" id="tg3-codelabel"></div>'+
+        '<div style="display:flex;gap:6px;margin-top:4px">'+
+          '<input id="tg3-code" readonly style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;font-weight:700;letter-spacing:1px">'+
+          '<button class="btn soft" id="tg3-copy" type="button">📋</button>'+
+        '</div>'+
+        '<div class="hint" id="tg3-sendhint"></div>'+
+        '<a class="btn soft mt8" id="tg3-open" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none"></a>'+
+      '</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap" class="mt8">'+
+        '<button class="btn soft" id="tg3-btn" type="button" style="flex:1"></button>'+
+        '<button class="btn soft" id="tg3-check" type="button" style="flex:1"></button>'+
+      '</div>'+
+      '<a id="tg3-botlink" href="https://t.me/'+BOT+'" target="_blank" rel="noopener" class="small" style="display:none;margin-top:8px;text-decoration:none"></a>'+
+      '<div class="hint" id="tg3-hint"></div>';
+    body.insertBefore(c, body.firstChild);
+    el("tg3-btn").onclick=go;
+    el("tg3-check").onclick=function(){ linked=null; paint(); status(); };
+    el("tg3-copy").onclick=copyCode;
+    paint(); status();
   }
   new MutationObserver(ensure).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener("hashchange",ensure);
+  setInterval(function(){ var c=el("tg-card3"); if(c&&c.dataset.lang!==lang())paint(); },1200);
   ensure();
-})();
-/* v1.2.7: карточка Telegram с видимым кодом (запасной способ привязки) */
-(function(){
-  const BOT="Tochka_uslug_bot";
-  function ui(){
-    if(!State.session||State.session.user.role!=="master")return;
-    if(location.hash.indexOf("/app/master/home")===-1)return;
-    const body=document.querySelector(".app-body"); if(!body)return;
-    const old=document.getElementById("tg-card"); if(old)old.style.display="none";
-    if(document.getElementById("tg-card2"))return;
-    const card=document.createElement("div");
-    card.className="card"; card.id="tg-card2";
-    card.innerHTML='<div class="card-h"><div class="t">🔔 Заявки в Telegram</div></div>'+
-      '<div class="small muted" id="tg2-status">…</div>'+
-      '<div id="tg2-codewrap" style="display:none" class="mt8"><div class="small muted">Ваш код:</div>'+
-      '<div style="display:flex;gap:6px;margin-top:4px"><input id="tg2-code" readonly style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;font-weight:700">'+
-      '<button class="btn soft" id="tg2-copy">📋</button></div>'+
-      '<div class="hint">Отправьте боту: /start КОД</div></div>'+
-      '<button class="btn soft mt8" id="tg2-btn">Подключить Telegram</button>'+
-      '<div class="hint">Новые заявки будут приходить в Telegram со звуком, даже если сайт закрыт.</div>';
-    body.insertBefore(card, body.firstChild);
-    document.getElementById("tg2-btn").onclick=go;
-    document.getElementById("tg2-copy").onclick=function(){
-      var i=document.getElementById("tg2-code"); i.select();
-      try{navigator.clipboard.writeText(i.value);}catch(e){document.execCommand("copy");}
-      toast("Код скопирован","info");
-    };
-    status();
-  }
-  async function status(){
-    var st=document.getElementById("tg2-status"), b=document.getElementById("tg2-btn"), w=document.getElementById("tg2-codewrap");
-    if(!st)return;
-    var res=await Api.rpc("tg_status",{});
-    if(res.ok&&res.data&&res.data.linked){st.textContent="✅ Подключено"; if(b)b.style.display="none"; if(w)w.style.display="none";}
-    else st.textContent="Не подключено";
-  }
-  async function go(){
-    var res=await Api.rpc("tg_make_link",{});
-    if(!res.ok){toast(t(res.error)||res.error,"err");return;}
-    if(res.data.linked){await status();return;}
-    var code=res.data.code;
-    var cw=document.getElementById("tg2-codewrap"), ci=document.getElementById("tg2-code");
-    if(cw&&ci){cw.style.display="";ci.value=code;}
-    var url="https://t.me/"+BOT+"?start="+code;
-    try{await navigator.clipboard.writeText(url);}catch(e){}
-    window.open(url,"_blank");
-    toast("В Telegram нажмите START. Если чат открылся пустым — скопируйте код и отправьте боту: /start КОД","info");
-    setTimeout(status,6000); setTimeout(status,15000);
-  }
-  new MutationObserver(ui).observe(document.documentElement,{childList:true,subtree:true});
-  window.addEventListener("hashchange",ui);
-  ui();
 })();
 </script>
 </body>
