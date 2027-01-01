@@ -3305,7 +3305,7 @@ boot().catch(e=>{ console.error(e);
     const url="https://t.me/"+BOT+"?start="+res.data.code;
     try{ await navigator.clipboard.writeText(url); }catch(e){}
     window.open(url,"_blank");
-    toast(State.lang==="ru"?"В Telegram нажмите START"info");
+    toast("В Telegram нажмите START", "info");
     setTimeout(refresh,5000);
   }
   function ensure(){
