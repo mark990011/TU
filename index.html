@@ -3276,6 +3276,18 @@ boot().catch(e=>{ console.error(e);
   window.addEventListener('hashchange',killQA);
   killQA();
 })();
+  /* v1.2.5: карточка «Честная комиссия» скрыта с главной страницы (RU и TJ) */
+(function(){
+  function kill(){
+    document.querySelectorAll('.adv-i').forEach(function(el){
+      var s=(el.textContent||'');
+      if(/комисси|commission|10\s*%/i.test(s)) el.remove();
+    });
+  }
+  new MutationObserver(kill).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('hashchange',kill);
+  kill();
+})();
 </script>
 </body>
 </html>
