@@ -3262,17 +3262,19 @@ boot().catch(e=>{ console.error(e);
     window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("SW:",e)); });
   }
 })();
-  /* v1.2.3: служебный раздел (QA) скрыт из всех меню и закрыт по прямой ссылке */
+  /* v1.2.4: QA-раздел скрыт по тексту пункта + закрыт по прямой ссылке */
 (function(){
-  function strip(){
-    document.querySelectorAll('[data-go*="/qa"],a[href*="/qa"]').forEach(function(el){ el.remove(); });
+  function killQA(){
+    document.querySelectorAll('a,button,[data-go],[data-act]').forEach(function(el){
+      if(el.closest('#toasts'))return;
+      var txt=(el.textContent||'').trim();
+      if(txt.indexOf('QA')!==-1||txt.indexOf('Служебный')!==-1||txt.indexOf('Хизматии')!==-1){ el.remove(); }
+    });
+    if(location.hash.indexOf('/qa')!==-1){ location.hash='/'; }
   }
-  function guard(){
-    if (location.hash.indexOf("/qa") !== -1) { location.hash = "/"; }
-  }
-  new MutationObserver(strip).observe(document.documentElement, {childList:true, subtree:true});
-  window.addEventListener("hashchange", guard);
-  strip(); guard();
+  new MutationObserver(function(){ killQA(); }).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('hashchange',killQA);
+  killQA();
 })();
 </script>
 </body>
